@@ -1,0 +1,9 @@
+# Honest Verification Boundaries & Limitations — `CutSplitSA3`
+
+- Erdős Problem #142 remains OPEN; this work improves universal cut and dyadic-split telescoping inequalities and certifies exact LP/SDP hierarchy separations.
+- Closing the remaining open SA_3(H_3) bracket [952/2475, 7776/20165] (with 139,306 dual rows locked) and solving AGL(1, Z_p)-reduced L_3(Z_p) SDPs up to p = 101 remain open computational frontiers.
+- In SA3AndLasserre23, the 12-triple sum, gap width, and exact 23A/B rational bounds are kernel-checked; primal LP jumps and PSD verification of the (A, B) Gram matrices are external companion computations.
+- Preprint status: not peer reviewed.
+
+## AI-Assistance Disclosure
+AI-assisted mathematical exploration, Lean 4 proof engineering, and AMS-LaTeX typesetting were performed under the direction and verification oversight of the author (Alexander Stephen Donahue). All formal theorems are independently machine-checked by Lean 4.35.0, fresh-kernel `leanchecker`, Rust kernel `nanoda_bin`, and independent non-Lean oracles.

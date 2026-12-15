@@ -1,0 +1,15 @@
+import CutSplitSA3
+
+#print axioms CutSplitSA3.UniversalCut.doubling_mesh
+#print axioms CutSplitSA3.UniversalCut.universal_cut_thirty_one_fortieths
+#print axioms CutSplitSA3.UniversalCut.strictly_beats_pair_and_dossier2
+#print axioms CutSplitSA3.DyadicSlopeAndTightness.phi3_one
+#print axioms CutSplitSA3.DyadicSlopeAndTightness.all36_verified
+#print axioms CutSplitSA3.DyadicSlopeAndTightness.nonlinear_charge_bound_337_50
+#print axioms CutSplitSA3.DyadicSlopeAndTightness.nonlinear_telescoping_337_50
+#print axioms CutSplitSA3.DyadicSlopeAndTightness.universal_nonlinear_lower_bound_31_40
+#print axioms CutSplitSA3.DyadicSlopeAndTightness.scalar_intercept_tightness
+#print axioms CutSplitSA3.DyadicSlopeAndTightness.strict_wave3_dyadic_separation
+#print axioms CutSplitSA3.SA3AndLasserre23.sa3_refined_12triple_and_gap_exact
+#print axioms CutSplitSA3.SA3AndLasserre23.lasserre3_z23_strict_separation
+#print axioms CutSplitSA3.SA3AndLasserre23.wave3_dyadic_slope_and_intercept_world_records

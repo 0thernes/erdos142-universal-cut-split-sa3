@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this formalization or preprint, please cite it as below."
+type: software
+title: "Shattering the Universal 4/5 Cut Barrier (L_j <= 31/40) and Simultaneous World-Record Dyadic Split Telescoping (71/40 + (337/50) Delta), Sharp Scalar Intercept Tightness, SA_3(H_3) Tie-Breaking, and L_3^+(Z_23)"
+version: "1.0.0"
+date-released: "2026-12-15"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+    email: "0_0@0thernes.art"
+license: "Apache-2.0"
+repository-code: "https://github.com/0thernes/erdos142-universal-cut-split-sa3"
+keywords:
+  - "Erdos Problem 142"
+  - "Lean 4"
+  - "formal verification"
+  - "additive combinatorics"

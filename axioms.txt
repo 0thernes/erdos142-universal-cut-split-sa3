@@ -1,0 +1,21 @@
+'CutSplitSA3.UniversalCut.doubling_mesh' depends on axioms: [propext, Quot.sound]
+'CutSplitSA3.UniversalCut.universal_cut_thirty_one_fortieths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutSplitSA3.UniversalCut.strictly_beats_pair_and_dossier2' does not depend on any axioms
+'CutSplitSA3.DyadicSlopeAndTightness.phi3_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutSplitSA3.DyadicSlopeAndTightness.all36_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutSplitSA3.DyadicSlopeAndTightness.nonlinear_charge_bound_337_50' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CutSplitSA3.DyadicSlopeAndTightness.nonlinear_telescoping_337_50' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CutSplitSA3.DyadicSlopeAndTightness.universal_nonlinear_lower_bound_31_40' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CutSplitSA3.DyadicSlopeAndTightness.scalar_intercept_tightness' depends on axioms: [propext, Quot.sound]
+'CutSplitSA3.DyadicSlopeAndTightness.strict_wave3_dyadic_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CutSplitSA3.SA3AndLasserre23.sa3_refined_12triple_and_gap_exact' does not depend on any axioms
+'CutSplitSA3.SA3AndLasserre23.lasserre3_z23_strict_separation' does not depend on any axioms
+'CutSplitSA3.SA3AndLasserre23.wave3_dyadic_slope_and_intercept_world_records' does not depend on any axioms

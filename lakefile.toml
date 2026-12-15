@@ -1,0 +1,7 @@
+name = "CutSplitSA3"
+version = "1.0.0"
+defaultTargets = ["CutSplitSA3"]
+
+[[lean_lib]]
+name = "CutSplitSA3"
+moreLeanArgs = ["-DautoImplicit=false"]

@@ -1,0 +1,34 @@
+=== MULTI-KERNEL VERIFICATION RECEIPT: CutSplitSA3 ===
+Package: L:\Erdos 142\04_Research_Campaigns\10_HighStrangeness_Frontier\20_universal_cut_split_and_sa3_l3
+Toolchain: Lean 4.35.0 (C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin)
+[PASS] lake build: exit=0 (7.04s)
+[PASS] VerifyAxioms (-DwarningAsError=true): exit=0 (0.86s)
+'CutSplitSA3.UniversalCut.doubling_mesh' depends on axioms: [propext, Quot.sound]
+'CutSplitSA3.UniversalCut.universal_cut_thirty_one_fortieths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutSplitSA3.UniversalCut.strictly_beats_pair_and_dossier2' does not depend on any axioms
+'CutSplitSA3.DyadicSlopeAndTightness.phi3_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutSplitSA3.DyadicSlopeAndTightness.all36_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CutSplitSA3.DyadicSlopeAndTightness.nonlinear_charge_bound_337_50' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CutSplitSA3.DyadicSlopeAndTightness.nonlinear_telescoping_337_50' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CutSplitSA3.DyadicSlopeAndTightness.universal_nonlinear_lower_bound_31_40' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CutSplitSA3.DyadicSlopeAndTightness.scalar_intercept_tightness' depends on axioms: [propext, Quot.sound]
+'CutSplitSA3.DyadicSlopeAndTightness.strict_wave3_dyadic_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CutSplitSA3.SA3AndLasserre23.sa3_refined_12triple_and_gap_exact' does not depend on any axioms
+'CutSplitSA3.SA3AndLasserre23.lasserre3_z23_strict_separation' does not depend on any axioms
+'CutSplitSA3.SA3AndLasserre23.wave3_dyadic_slope_and_intercept_world_records' does not depend on any axioms
+[PASS] Palomar lean/Solution.lean (-DwarningAsError=true): exit=0 (0.89s)
+[PASS] leanchecker --fresh CutSplitSA3: exit=0 (48.50s)
+[PASS] leanexport (23,081,459 B in 1.76s) -> nanoda_bin 0.4.19 (Rust kernel, 13 decls, permitted=['propext', 'Classical.choice', 'Quot.sound']): exit=0 (6.18s)
+       nanoda output: Checked 4625 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+[PASS] Live negative tamper test: REJECTED as expected (exit=1, 1.31s): _tamper_audit_tmp.lean:3:2: error: Tactic `decide` proved that the proposition
+[PASS] Independent Python oracle: exit=0 (0.20s)
