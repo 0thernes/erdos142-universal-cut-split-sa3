@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 /-!
 # Pillar 20C: `SA_3(H_3)` 12-Triple Tie-Break & `L_3^+(Z_23) < L_2^+(Z_23)` Exact Bounds
 

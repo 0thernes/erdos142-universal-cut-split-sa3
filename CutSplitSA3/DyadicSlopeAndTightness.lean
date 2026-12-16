@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 /-!
 # Nonlinear Dyadic Split Potential Breakthrough (`169/25 = 6.76 < 34/5 = 6.80 < 7`)
 # & Exact Universal Nonlinear Lower Bound (`487729/72240 ≈ 6.751509`)

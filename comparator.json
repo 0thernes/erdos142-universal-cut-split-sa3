@@ -1,19 +1,17 @@
 {
-  "schema_version": "palomar-comparator-0.4",
-  "package": "CutSplitSA3",
-  "toolchain": "leanprover/lean4:v4.35.0",
-  "challenge": "lean/Challenge.lean",
-  "solution": "lean/Solution.lean",
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CutSplitSA3.Palomar.target_doubling_mesh",
+    "CutSplitSA3.Palomar.target_universal_cut_31_40",
+    "CutSplitSA3.Palomar.target_nonlinear_telescoping_337_50",
+    "CutSplitSA3.Palomar.target_universal_lower_bound_19897_2960",
+    "CutSplitSA3.Palomar.target_scalar_intercept_tightness"
+  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
-  ],
-  "forbid_sorry": true,
-  "forbid_native_decide": true,
-  "forbid_custom_axioms": true,
-  "targets": [
-    "Challenge.universal_cut_and_dyadic_record",
-    "Challenge.tightness_sa3_and_lasserre23"
   ]
 }

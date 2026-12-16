@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 /-!
 # Pillar 20A: Universal All-`Nat` Shattering of `Pair.lean`'s `4/5` Cut Bound to `31/40`
 

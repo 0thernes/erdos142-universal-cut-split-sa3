@@ -1,3 +1,7 @@
-import CutSplitSA3.UniversalCut
-import CutSplitSA3.DyadicSlopeAndTightness
-import CutSplitSA3.SA3AndLasserre23
+module
+public import CutSplitSA3.UniversalCut
+public import CutSplitSA3.DyadicSlopeAndTightness
+public import CutSplitSA3.SA3AndLasserre23
+
+@[expose] public section
+

@@ -1,21 +1,78 @@
-schema_version: "palomar-0.4"
-id: "0thernes-erdos142-Universal_Cut_Split_SA3_L3"
-title: "Shattering the Universal 4/5 Cut Barrier (L_j <= 31/40) and Simultaneous World-Record Dyadic Split Telescoping (71/40 + (337/50) Delta), Sharp Scalar Intercept Tightness, SA_3(H_3) Tie-Breaking, and L_3^+(Z_23)"
-author: "Alexander Stephen Donahue"
-orcid: "0009-0006-8168-9648"
-affiliation: "Independent Researcher, Spokane, Washington, USA"
-status: "preprint-not-peer-reviewed"
-lean_toolchain: "leanprover/lean4:v4.35.0"
-mathlib: false
-root_module: "CutSplitSA3"
-challenge_file: "lean/Challenge.lean"
-solution_file: "lean/Solution.lean"
-axiom_audit_file: "CutSplitSA3/VerifyAxioms.lean"
-axiom_scope: "Strictly within [propext, Classical.choice, Quot.sound] (13/13 main theorems; 4 theorems depend on ZERO axioms [])"
-target_theorems:
-  - "Challenge.universal_cut_and_dyadic_record"
-  - "Challenge.tightness_sa3_and_lasserre23"
-paper_pdf: "dist/Donahue_2026_Universal_Cut_Split_SA3_L3.pdf"
-arxiv_tarball: "dist/arxiv_submission.tar.gz"
-license_code: "Apache-2.0"
-license_docs: "CC-BY-4.0"
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+version: v0.4
+project:
+  name: "Universal All-Nat 31/40 Cut Bound, Simultaneous World-Record Dyadic Split (71/40 + (337/50)*Delta), Universal Nonlinear Lower Bound 19897/2960, and Scalar Tightness (Zero-Mathlib Lean 4)"
+  description: "Zero-Mathlib Lean 4.35.0 formalization of five universal theorems on extremal progression-free subadditive functions and dyadic split potentials for Erdos Problem #142: (1) all-Nat 54-part doubling mesh 160*r(N) <= 137*r(2N); (2) universal all-Nat cut bound 40*(r(x)+r(y)) <= 71*r(x+y) shattering 4/5 to 31/40; (3) simultaneous world-record dyadic split telescoping bound 71/40 + (337/50)*Delta breaking the 6.7515 barrier; (4) universal lower bound C >= 19897/2960 over every rational function Phi; and (5) exact scalar intercept tightness 1 + alpha."
+  authors:
+  - Alexander Stephen Donahue
+  responsible_maintainers:
+  - Alexander Stephen Donahue
+  license: Apache-2.0
+  orcid: 0009-0006-8168-9648
+  github: 0thernes
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  - cs.LO
+  msc2020:
+  - 11B25
+  - 05D10
+  - 68V15
+sources:
+- title: "Universal All-Nat 31/40 Cut Bound, Simultaneous World-Record Dyadic Split (71/40 + (337/50)*Delta), Universal Nonlinear Lower Bound 19897/2960, and Scalar Tightness (Zero-Mathlib Lean 4)"
+  authors:
+  - Alexander Stephen Donahue
+  id: https://github.com/0thernes/erdos142-universal-cut-split-sa3
+  type: original-proof
+  relationship: other
+  author_endorsement: participated
+  note: Original zero-Mathlib Lean 4.35.0 formalization (preprint, not externally peer reviewed).
+status:
+  scope: "5 unconditional zero-Mathlib Lean 4.35.0 theorems ([propext, Classical.choice, Quot.sound]) plus 13 full-library theorems including SA_3 12-triple zero-sum and L_3^+(Z_23). Erdos Problem #142 remains open."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: CutSplitSA3.Palomar.target_doubling_mesh
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: CutSplitSA3.Palomar.target_universal_cut_31_40
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: CutSplitSA3.Palomar.target_nonlinear_telescoping_337_50
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: CutSplitSA3.Palomar.target_universal_lower_bound_19897_2960
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: CutSplitSA3.Palomar.target_scalar_intercept_tightness
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: manual
+    prompting_notes: Alexander Stephen Donahue directed problem selection, verification criteria, and review.
+  - method: agent
+    models:
+    - Gemini (Antigravity)
+    framework: Antigravity
+    tool_setup: Zero-Mathlib Lean 4.35.0, leanchecker --fresh, Rust nanoda_bin 0.4.19, -DwarningAsError=true.
+  notes: AI-assisted formalization under human mathematical oversight; zero sorry, zero native_decide.
+review:
+  status: self-assessed
+  notes: Not externally peer reviewed. Independently verified with Lean 4.35.0 (-DwarningAsError=true), leanchecker --fresh, Rust nanoda_bin 0.4.19, and Ubuntu CI.
