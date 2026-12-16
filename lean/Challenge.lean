@@ -1,4 +1,8 @@
-import CutSplitSA3
+module
+public import CutSplitSA3
+
+@[expose] public section
+
 
 namespace Challenge
 

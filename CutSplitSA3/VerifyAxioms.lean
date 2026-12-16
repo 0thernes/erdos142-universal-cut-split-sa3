@@ -1,4 +1,8 @@
-import CutSplitSA3
+module
+public import CutSplitSA3
+
+@[expose] public section
+
 
 #print axioms CutSplitSA3.UniversalCut.doubling_mesh
 #print axioms CutSplitSA3.UniversalCut.universal_cut_thirty_one_fortieths
