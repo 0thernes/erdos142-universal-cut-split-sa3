@@ -1,5 +1,13 @@
 # Interval theorems and verification
 
+## Version 1.3.0
+
+[Affine theorem](Affine.lean) · [Paper](Affine.pdf) · [LaTeX](Affine.tex) · [Small example](check_small.py)
+
+For all $k\ge3$, all $a,H\ge0$ and the same closed shells as below, the upper bound is $81/50+(1783/150)\Delta$. This brings the additive interval at coefficient 14 to $[3/5,81/50]$. The proof uses a line valid at every length relative to any fixed positive base. For $H=t+3$ and $\Delta\le1/32$ the estimate saves an additional $2^{-t}/30$.
+
+## Version 1.2.0
+
 [Forward bound](Forward.lean) · [Paper](Forward.pdf) · [Source](Forward.tex) · [Exact small example](check_small.py)
 
 At coefficient 14, §3 of the paper proves the upper bound 94417/56100 for the additive constant. The theorem `Forward.block` uses the same interval definitions as the earlier result below. The Dossier's rounded cut theorem supplies the complementary estimate with intercept 43/25 and slope 168/25. Use the smaller of the two upper bounds. The small example provides the lower bound 3/5.
@@ -47,7 +55,7 @@ git -C ../mathlib4 checkout --detach 56a005855ea17e0b0958f73ec801ae140b0a1679
 (cd ../mathlib4 && lake exe cache get Mathlib.Combinatorics.Additive.AP.Three.Behrend Mathlib.Analysis.SpecificLimits.Normed)
 python3 -B interval/check_small.py
 python3 -B interval/replay_bridge.py --dossier ../dossier --mathlib ../mathlib4
-(cd interval && tectonic IntervalBridge.tex && tectonic Forward.tex)
+(cd interval && tectonic IntervalBridge.tex && tectonic Forward.tex && tectonic Affine.tex)
 ~~~
 
-The [replay](replay_bridge.py) checks LF-normalized SHA-256 digests of the 25 inputs, rebuilds them and both applications from source in a temporary directory, and checks the ten dependency reports. Only propositional extensionality, classical choice and quotient soundness are allowed. The existing core workflow has a separate scope. A clean build of the application requires the command above.
+The [replay](replay_bridge.py) checks LF-normalized SHA-256 digests of the 25 inputs, rebuilds them and all three applications from source in a temporary directory, and checks the 17 dependency reports. Only propositional extensionality, classical choice and quotient soundness are allowed. The existing core workflow has a separate scope. A clean build of the application requires the command above.

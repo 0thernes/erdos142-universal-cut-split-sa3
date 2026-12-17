@@ -22,3 +22,7 @@
 | C8 | The zero-drop block from 8 to 16 gives a necessary intercept of at least 3/5 at k = 3. | [Exhaustive enumeration](interval/check_small.py) |
 
 The [rounded cuts result](https://github.com/0thernes/erdos-142-frontier-dossier/tree/1f2ce09541a1b9e1afd17f9238d99274e04bd152/lab/rounded_cuts) is an imported theorem. It supplies the stronger 168/25 slope at intercept 43/25.
+
+## Version 1.3.0
+
+The [affine proof](interval/Affine.lean) establishes the upper line for all nonnegative integer lengths relative to every positive base. AffineCut.block gives 81/50 plus 1783/150 times the logarithmic density drop. AffineCut.refined subtracts an additional 2^(3-H)/30 when H ≥ 3 and the drop is at most 1/32. The zero-drop lower example still applies.

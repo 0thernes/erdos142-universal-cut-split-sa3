@@ -1,4 +1,4 @@
-"""Build the interval bridge and the forward bound in a fresh directory."""
+"""Build the bridge, forward and affine bounds in a fresh directory."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -34,7 +34,8 @@ def main():
     paths.update({k: args.cut.resolve() for k in CUT})
     paths.update({k: lab/"rounded_cuts" for k in ["MeshCut","IntervalCut"]})
     reports = {"IntervalBridge": NAMES,
-               "Forward": ["short","growth","shell2","shell4","discount","block"]}
+               "Forward": ["short","growth","shell2","shell4","discount","block"],
+               "Affine": ["line","copies_gap","shell","discount","refined","block","slope14"]}
     paths.update({k: HERE for k in reports})
     checksums = (HERE/"inputs.sha256").read_text("utf8").splitlines()
     expected = {name: h for h, name in (l.split() for l in checksums)}
@@ -71,12 +72,13 @@ def main():
             output = run([args.lean, "-j1", "-DwarningAsError=true","-o",k+".olean",name],work)
             if k in reports:
                 print(output)
+                namespace = "AffineCut" if k == "Affine" else k
                 for thm in reports[k]:
-                    match = re.search(r"'" + k + r"\." + thm + r"' depends on axioms:\s*\[([^\]]*)\]",output)
+                    match = re.search(r"'" + namespace + r"\." + thm + r"' depends on axioms:\s*\[([^\]]*)\]",output)
                     check(match is not None, "Missing dependency report for "+thm)
                     check(set(match[1].replace(" ","").split(",")) <=
                           {"propext","Classical.choice","Quot.sound"}, thm)
-        print("PASS",len(paths),"modules rebuilt from source and ten dependency reports checked.")
+        print("PASS",len(paths),"modules rebuilt from source and 17 dependency reports checked.")
 
 
 if __name__ == "__main__":

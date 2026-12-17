@@ -40,5 +40,5 @@ jobs:
         run: lake exe cache get Mathlib.Combinatorics.Additive.AP.Three.Behrend Mathlib.Analysis.SpecificLimits.Normed
       - name: Enumerate small intervals
         run: python3 -B interval/check_small.py
-      - name: Rebuild all 27 modules and check the ten axiom reports
+      - name: Rebuild all 28 modules and check the 17 axiom reports
         run: python3 -B interval/replay_bridge.py --mathlib .deps/mathlib4 --dossier .deps/dossier

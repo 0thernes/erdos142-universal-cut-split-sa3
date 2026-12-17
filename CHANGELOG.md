@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.0] - 2026-12-17
+
+- Bound every interval maximum by the affine line of slope r(m)/m and intercept 13r(m)/30.
+- Improve the block bound to 81/50 + (1783/150)Δ. Prove a further finite saving for blocks of length at least three with Δ ≤ 1/32.
+- Verify 28 modules and 17 dependency reports. Test the affine line on 1,088 exact comparisons, including all positive bases up to 16 and indices 0 through 16 for k = 3 through 6.
+
 ## [1.2.0] - 2026-12-17
 
 - Prove an additive bound of 94417/56100 at coefficient 14 for actual interval maxima. Include the 64-fold endpoint argument and the finite-block proof.
