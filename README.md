@@ -3,12 +3,23 @@
 **Author:** Alexander Stephen Donahue (`0_0@0thernes.art`) — Independent Researcher, Spokane, Washington, USA  
 **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **Repository:** [https://github.com/0thernes/erdos142-universal-cut-split-sa3](https://github.com/0thernes/erdos142-universal-cut-split-sa3)  
 **Status:** Preprint (not peer reviewed). Erdős Problem #142 remains **OPEN**.  
-**Toolchain:** Standalone, zero-Mathlib **Lean 4.35.0** (`leanprover/lean4:v4.35.0`).  
-**Scope:** Anomalies #14, #27, #28, and #36 (High-Strangeness Frontier of Erdős Problem #142).
+**Version 1.1.0** · Lean 4.35.0 · The standalone library uses Lean core. The [interval application](interval/README.md) also uses pinned Mathlib.
 
----
+## What is proved for actual intervals?
 
-## 5-Second Axiom & Verification Audit
+For fixed $k\ge3$, let $r_k(n)$ be the largest size of a subset of an interval of length $n$ with no nonconstant $k$-term arithmetic progression. Optimizing two pieces separately can overestimate the answer. The worst relative overestimate $L_j$ over cuts with total length in $[2^j,2^{j+1}]$ satisfies
+
+$$
+L_j\le\frac{31}{40},\qquad
+\Delta\le\sum_{i=0}^{H-1}L_{a+i}\le\frac{71}{40}+\frac{337}{50}\Delta,
+\qquad \Delta=\log\frac{2^H r_k(2^a)}{r_k(2^{a+H})}.
+$$
+
+[Proof in Lean](interval/IntervalBridge.lean) · [Two-page note](interval/IntervalBridge.pdf) · [LaTeX](interval/IntervalBridge.tex) · [Rebuild](interval/README.md#rebuild) · [Dossier issue 2](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2)
+
+The new application checks the hypotheses of the earlier rational certificate using the Dossier's interval definitions. It also proves the comparison with logarithmic density loss. The constants already appeared in the original study. Optimality for actual sets, the asymptotic formula and priority remain unsettled.
+
+## Standalone library audit
 
 Run:
 ```bash

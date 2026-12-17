@@ -7,3 +7,7 @@
 
 ## AI-Assistance Disclosure
 AI-assisted mathematical exploration, Lean 4 proof engineering, and AMS-LaTeX typesetting were performed under the direction and verification oversight of the author (Alexander Stephen Donahue). All formal theorems are independently machine-checked by Lean 4.35.0, fresh-kernel `leanchecker`, Rust kernel `nanoda_bin`, and independent non-Lean oracles.
+
+## Quantifiers
+
+The scalar lower bound concerns the recurrence model. It provides no lower bound on the best slope for interval maxima without a realizability argument. The [interval application](interval/) proves an upper bound.

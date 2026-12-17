@@ -1,0 +1,41 @@
+name: Interval application
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  interval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: 0thernes/erdos-142-frontier-dossier
+          ref: 8f3df2daa098843762d12d21efeaca2d1fa69f01
+          path: .deps/dossier
+          persist-credentials: false
+          sparse-checkout: |
+            lab/dyadic_splits
+            lab/three_part_splits
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 56a005855ea17e0b0958f73ec801ae140b0a1679
+          path: .deps/mathlib4
+          persist-credentials: false
+      - name: Install Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.35.0
+      - name: Get the pinned Mathlib dependencies
+        working-directory: .deps/mathlib4
+        run: lake exe cache get Mathlib.Combinatorics.Additive.AP.Three.Behrend Mathlib.Analysis.SpecificLimits.Normed
+      - name: Rebuild all 24 modules and check the four axiom reports
+        run: python3 -B interval/replay_bridge.py --mathlib .deps/mathlib4 --dossier .deps/dossier

@@ -1,0 +1,46 @@
+# From a rational bound to the interval theorem
+
+[Verification note](IntervalBridge.pdf) · [LaTeX](IntervalBridge.tex) · [Lean proof](IntervalBridge.lean) · [Input hashes](inputs.sha256)
+
+Fix $k\ge 3$. Write $r_k(n)$ for the largest size of a subset of $\{0,\ldots,n-1\}$ containing no nonconstant arithmetic progression of length $k$. On a closed dyadic shell, compare the sum of the optima on two adjacent pieces with the optimum on their union.
+
+$$
+L_j=\max_{2^j\le x+y\le 2^{j+1}}\left(\frac{r_k(x)+r_k(y)}{r_k(x+y)}-1\right),
+\qquad \Delta=\log\frac{2^H r_k(2^a)}{r_k(2^{a+H})}.
+$$
+
+Here $a,H,x,y$ are nonnegative integers. In particular, a cut may include an empty part. The logarithm is natural. The interval application gives
+
+$$
+L_j\le\frac{31}{40},\qquad
+\Delta\le\sum_{i=0}^{H-1} L_{a+i}\le\frac{71}{40}+\frac{337}{50}\Delta.
+$$
+
+The constants and the rational theorem originate in the [December 15 certificate](https://github.com/0thernes/erdos142-universal-cut-split-sa3/tree/5032eb284dc5d962998fedff5eff7681e1c85a95/CutSplitSA3). This companion proves the substitution into the exact definitions in [Energy](https://github.com/0thernes/erdos-142-frontier-dossier/blob/8f3df2daa098843762d12d21efeaca2d1fa69f01/lab/dyadic_splits/Energy.lean).
+
+| Lean declaration | Check |
+|---|---|
+| `IntervalBridge.laws` | Monotonicity, subadditivity and tight gluing hold for the actual maximum. |
+| `IntervalBridge.cut` | An attained cut and positivity give the relative bound. |
+| `IntervalBridge.interval` | Rational representatives preserve the maximum and the recurrence. The rational charge is bounded by a telescoping sum of real logarithms. |
+| `IntervalBridge.issueTwo` | Nonnegative density drop permits the larger coefficient 14 in [Dossier issue 2](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2). |
+
+The optimum additive constant for interval maxima and the asymptotic formula in Erdős #142 remain open. Scalar optimality alone would not settle either question. This AI-assisted note is unrefereed. It makes no priority claim.
+
+## Rebuild
+
+Use Python 3.10 or later, Git, elan with Lean 4.35.0 and the two checkouts below. The core certificate still builds independently of Mathlib. The interval application uses Mathlib to work with real numbers and the interval definitions.
+
+Run from the root of this repository with empty sibling destinations.
+
+~~~sh
+git clone https://github.com/0thernes/erdos-142-frontier-dossier.git ../dossier
+git -C ../dossier checkout --detach 8f3df2daa098843762d12d21efeaca2d1fa69f01
+git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4
+git -C ../mathlib4 checkout --detach 56a005855ea17e0b0958f73ec801ae140b0a1679
+(cd ../mathlib4 && lake exe cache get Mathlib.Combinatorics.Additive.AP.Three.Behrend Mathlib.Analysis.SpecificLimits.Normed)
+python3 -B interval/replay_bridge.py --dossier ../dossier --mathlib ../mathlib4
+(cd interval && tectonic IntervalBridge.tex)
+~~~
+
+The [replay](replay_bridge.py) checks LF-normalized SHA-256 digests of the 23 inputs, rebuilds them and the application from source in a temporary directory, and checks the four dependency reports. Only propositional extensionality, classical choice and quotient soundness are allowed. The existing core workflow has a separate scope. A clean build of the application requires the command above.

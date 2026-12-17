@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0] - 2026-12-17
+
+- Apply the rational split certificate to actual progression-free interval maxima in Lean with pinned Mathlib. Include the paper, inputs and replay.
+- Distinguish the standalone library from the application in the claims and verification instructions.
+- Align the source, Lake and citation versions. The prior v1.0.1 tag and later main-branch metadata commits have separate revisions.
+
 ## [1.0.0] - 2026-12-15
 ### Added
 - Complete zero-Mathlib Lean 4.35.0 formalization (`CutSplitSA3`) resolving Anomalies #14, #27, #28, and #36 (High-Strangeness Frontier of Erdős Problem #142).

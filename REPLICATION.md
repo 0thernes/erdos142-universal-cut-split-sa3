@@ -21,3 +21,7 @@ python3 scripts/verify_cut_split_sa3.py
 ```bash
 sha256sum -c CHECKSUMS.sha256
 ```
+
+## Interval application
+
+Follow the [pinned rebuild](interval/README.md#rebuild) for the real interval theorem. The standalone checks above cover the original core only.
