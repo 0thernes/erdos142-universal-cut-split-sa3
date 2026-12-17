@@ -1,11 +1,26 @@
-# Universal 31/40 Cut Bound, 337/50 Dyadic Slope, SA_3 Tie-Break & L_3^+(Z_23)
+# Dyadic split losses for progression-free intervals
 
 **Author:** Alexander Stephen Donahue (`0_0@0thernes.art`) — Independent Researcher, Spokane, Washington, USA  
 **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **Repository:** [https://github.com/0thernes/erdos142-universal-cut-split-sa3](https://github.com/0thernes/erdos142-universal-cut-split-sa3)  
 **Status:** Preprint (not peer reviewed). Erdős Problem #142 remains **OPEN**.  
-**Version 1.1.0** · Lean 4.35.0 · The standalone library uses Lean core. The [interval application](interval/README.md) also uses pinned Mathlib.
+**Version 1.2.0** · Lean 4.35.0 · The standalone library uses Lean core. The [interval application](interval/README.md) also uses pinned Mathlib.
 
-## What is proved for actual intervals?
+## The additive constant at coefficient 14
+
+[Lean theorem](interval/Forward.lean) · [Paper](interval/Forward.pdf) · [LaTeX source](interval/Forward.tex) · [Replay](interval/README.md#rebuild) · [Finite witness](interval/check_small.py)
+
+For $k\ge3$, let $r_k(n)$ be the maximum size of a subset of an interval of length $n$ containing no nonconstant $k$-term arithmetic progression. On a closed shell, $L_j$ is the largest value of $(r_k(x)+r_k(y))/r_k(x+y)-1$ for $2^j\le x+y\le2^{j+1}$. Either piece may be empty. For nonnegative integers $a,H$ set $\Delta=\log(2^H r_k(2^a)/r_k(2^{a+H}))$. Then
+
+$$
+\Delta\le\sum_{i=0}^{H-1}L_{a+i}\le\min\left\{\frac{43}{25}+\frac{168}{25}\Delta,\ \frac{94417}{56100}+14\Delta\right\}.
+$$
+
+The [rounded cuts study](https://github.com/0thernes/erdos-142-frontier-dossier/tree/1f2ce09541a1b9e1afd17f9238d99274e04bd152/lab/rounded_cuts) supplies the first upper bound and the shell cap $18/25$. This release proves the second. Repeated copies of a cut constrain what can fit at $64\cdot2^a$. The proof uses this constraint on the second and third shells, with separate estimates for short blocks. The smaller slope still gives the stronger estimate for large drops.
+
+At coefficient 14, the best uniform additive constant lies in $[3/5,94417/56100]$. At $k=3$, the cut $(5,5)$ in the shell $[8,16]$ gives the lower bound with zero drop. The exact optimum, pointwise doubling convergence and the asymptotic equivalent remain open. No priority claim is made.
+
+## Earlier interval application
+
 
 For fixed $k\ge3$, let $r_k(n)$ be the largest size of a subset of an interval of length $n$ with no nonconstant $k$-term arithmetic progression. Optimizing two pieces separately can overestimate the answer. The worst relative overestimate $L_j$ over cuts with total length in $[2^j,2^{j+1}]$ satisfies
 
@@ -17,7 +32,7 @@ $$
 
 [Proof in Lean](interval/IntervalBridge.lean) · [Two-page note](interval/IntervalBridge.pdf) · [LaTeX](interval/IntervalBridge.tex) · [Rebuild](interval/README.md#rebuild) · [Dossier issue 2](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2)
 
-The new application checks the hypotheses of the earlier rational certificate using the Dossier's interval definitions. It also proves the comparison with logarithmic density loss. The constants already appeared in the original study. Optimality for actual sets, the asymptotic formula and priority remain unsettled.
+The v1.1.0 application checks the hypotheses of the earlier rational certificate using the Dossier's interval definitions. It also proves the comparison with logarithmic density loss. The constants already appeared in the original study. Optimality for actual sets, the asymptotic formula and priority remain unsettled.
 
 ## Standalone library audit
 

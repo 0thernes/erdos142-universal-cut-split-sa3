@@ -25,3 +25,5 @@ sha256sum -c CHECKSUMS.sha256
 ## Interval application
 
 Follow the [pinned rebuild](interval/README.md#rebuild) for the real interval theorem. The standalone checks above cover the original core only.
+
+The same replay rebuilds [Forward.lean](interval/Forward.lean) against the pinned rounded cuts sources. Run `python3 -B interval/check_small.py` to verify the lower witness independently of Lean. Expect 60 finite block checks and a witness of 3/5. Positive log drops in this finite test use floating point. The universal inequality uses Lean real numbers.

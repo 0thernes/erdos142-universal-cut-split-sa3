@@ -17,12 +17,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: 0thernes/erdos-142-frontier-dossier
-          ref: 8f3df2daa098843762d12d21efeaca2d1fa69f01
+          ref: 1f2ce09541a1b9e1afd17f9238d99274e04bd152
           path: .deps/dossier
           persist-credentials: false
           sparse-checkout: |
             lab/dyadic_splits
             lab/three_part_splits
+            lab/rounded_cuts
       - uses: actions/checkout@v4
         with:
           repository: leanprover-community/mathlib4
@@ -37,5 +38,7 @@ jobs:
       - name: Get the pinned Mathlib dependencies
         working-directory: .deps/mathlib4
         run: lake exe cache get Mathlib.Combinatorics.Additive.AP.Three.Behrend Mathlib.Analysis.SpecificLimits.Normed
-      - name: Rebuild all 24 modules and check the four axiom reports
+      - name: Enumerate small intervals
+        run: python3 -B interval/check_small.py
+      - name: Rebuild all 27 modules and check the ten axiom reports
         run: python3 -B interval/replay_bridge.py --mathlib .deps/mathlib4 --dossier .deps/dossier

@@ -10,3 +10,9 @@ This audit confirms that every Lean 4 theorem statement in `CutSplitSA3` and `le
 All targets declared with `sorry` in `lean/Challenge.lean` are discharged cleanly in `lean/Solution.lean` with `-DwarningAsError=true` and zero `sorry`:
 - `Challenge.universal_cut_and_dyadic_record`
 - `Challenge.tightness_sa3_and_lasserre23`
+
+## Forward.block
+
+The conclusion uses Energy.L and Energy.delta for the actual maximum on the finite interval. The only hypothesis is k ≥ 3. Both a and H are arbitrary natural numbers. Each closed shell has positive total length. Either part may be empty. The proof handles H = 0 explicitly. A small drop and H ≥ 6 are local hypotheses of the two intermediate shell estimates. Neither is assumed by the final theorem.
+
+The lower witness uses a separate finite enumeration. Only the 14-slope upper bound and the comparison with the logarithmic drop are asserted in Forward.block. The sharp constant and the existence of a pointwise doubling limit remain open.

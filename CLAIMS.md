@@ -12,3 +12,13 @@
 | C3 | Universal nonlinear lower bound C >= 19897/2960 (~6.72196) for EVERY function Phi : Rat -> Rat at cap 31/40, plus universal scalar intercept tightness theorem showing 1 + alpha is sharp over ALL slopes C >= 0 | Lean 4.35.0 kernel (`universal_nonlinear_lower_bound_31_40`, `scalar_intercept_tightness`, `strict_wave3_dyadic_separation`) | Kernel-proved |
 | C4 | Exact 12-triple zero-sum cancellation in refined.mjs (explaining 57%/71% primal SA_3 gap unlocks) and exact integer L_3^+(Z_23) <= 23A/B < 6.025724 < 6.920849 <= L_2^+(Z_23) separation | Lean 4.35.0 kernel (`sa3_refined_12triple_and_gap_exact`, `lasserre3_z23_strict_separation`, `wave3_dyadic_slope_and_intercept_world_records` — ALL ZERO AXIOMS []) | Kernel-proved (zero axioms) |
 | C5 | Independent pure-stdlib Python verification of phi3 on 10,201 exact rational pairs, negative control C=6.70 rejection, SA_3 sums, and L_3^+(Z_23) exact integers | Independent Python oracle (`scripts/verify_cut_split_sa3.py`) | Computationally cross-checked (100% match) |
+
+## Interval applications
+
+| ID | Claim | Evidence |
+|---|---|---|
+| C6 | For actual maxima, the block sum is at most 71/40 plus 337/50 times the logarithmic drop. | [IntervalBridge.interval](interval/IntervalBridge.lean) |
+| C7 | For every k at least 3 and every block, the sum lies between the drop and 94417/56100 plus 14 times the drop. | [Forward.block](interval/Forward.lean) |
+| C8 | The zero-drop block from 8 to 16 gives a necessary intercept of at least 3/5 at k = 3. | [Exhaustive enumeration](interval/check_small.py) |
+
+The [rounded cuts result](https://github.com/0thernes/erdos-142-frontier-dossier/tree/1f2ce09541a1b9e1afd17f9238d99274e04bd152/lab/rounded_cuts) is an imported theorem. It supplies the stronger 168/25 slope at intercept 43/25.

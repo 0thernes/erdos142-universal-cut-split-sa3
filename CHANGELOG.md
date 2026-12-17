@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.0] - 2026-12-17
+
+- Prove an additive bound of 94417/56100 at coefficient 14 for actual interval maxima. Include the 64-fold endpoint argument and the finite-block proof.
+- Pin the rounded cuts dependency, check ten declaration reports across both applications and test the 3/5 witness by exhaustive enumeration.
+
 ## [1.1.0] - 2026-12-17
 
 - Apply the rational split certificate to actual progression-free interval maxima in Lean with pinned Mathlib. Include the paper, inputs and replay.

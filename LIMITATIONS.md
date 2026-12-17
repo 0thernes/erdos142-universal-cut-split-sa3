@@ -6,7 +6,7 @@
 - Preprint status: not peer reviewed.
 
 ## AI-Assistance Disclosure
-AI-assisted mathematical exploration, Lean 4 proof engineering, and AMS-LaTeX typesetting were performed under the direction and verification oversight of the author (Alexander Stephen Donahue). All formal theorems are independently machine-checked by Lean 4.35.0, fresh-kernel `leanchecker`, Rust kernel `nanoda_bin`, and independent non-Lean oracles.
+AI-assisted mathematical exploration, Lean 4 proof engineering, and AMS-LaTeX typesetting were performed under the direction and verification oversight of the author (Alexander Stephen Donahue). The original library has separate kernel and oracle records. The interval extensions use Lean 4.35.0 and pinned Mathlib. The small Python enumeration checks a finite witness and examples. It does not verify the universal bound.
 
 ## Quantifiers
 

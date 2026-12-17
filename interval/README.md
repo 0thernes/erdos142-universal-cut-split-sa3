@@ -1,4 +1,10 @@
-# From a rational bound to the interval theorem
+# Interval theorems and verification
+
+[Forward bound](Forward.lean) · [Paper](Forward.pdf) · [Source](Forward.tex) · [Exact small example](check_small.py)
+
+At coefficient 14, §3 of the paper proves the upper bound 94417/56100 for the additive constant. The theorem `Forward.block` uses the same interval definitions as the earlier result below. The Dossier's rounded cut theorem supplies the complementary estimate with intercept 43/25 and slope 168/25. Use the smaller of the two upper bounds. The small example provides the lower bound 3/5.
+
+## From a rational bound to the interval theorem
 
 [Verification note](IntervalBridge.pdf) · [LaTeX](IntervalBridge.tex) · [Lean proof](IntervalBridge.lean) · [Input hashes](inputs.sha256)
 
@@ -35,12 +41,13 @@ Run from the root of this repository with empty sibling destinations.
 
 ~~~sh
 git clone https://github.com/0thernes/erdos-142-frontier-dossier.git ../dossier
-git -C ../dossier checkout --detach 8f3df2daa098843762d12d21efeaca2d1fa69f01
+git -C ../dossier checkout --detach 1f2ce09541a1b9e1afd17f9238d99274e04bd152
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4
 git -C ../mathlib4 checkout --detach 56a005855ea17e0b0958f73ec801ae140b0a1679
 (cd ../mathlib4 && lake exe cache get Mathlib.Combinatorics.Additive.AP.Three.Behrend Mathlib.Analysis.SpecificLimits.Normed)
+python3 -B interval/check_small.py
 python3 -B interval/replay_bridge.py --dossier ../dossier --mathlib ../mathlib4
-(cd interval && tectonic IntervalBridge.tex)
+(cd interval && tectonic IntervalBridge.tex && tectonic Forward.tex)
 ~~~
 
-The [replay](replay_bridge.py) checks LF-normalized SHA-256 digests of the 23 inputs, rebuilds them and the application from source in a temporary directory, and checks the four dependency reports. Only propositional extensionality, classical choice and quotient soundness are allowed. The existing core workflow has a separate scope. A clean build of the application requires the command above.
+The [replay](replay_bridge.py) checks LF-normalized SHA-256 digests of the 25 inputs, rebuilds them and both applications from source in a temporary directory, and checks the ten dependency reports. Only propositional extensionality, classical choice and quotient soundness are allowed. The existing core workflow has a separate scope. A clean build of the application requires the command above.

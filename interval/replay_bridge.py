@@ -1,4 +1,4 @@
-"""Build the two original proofs and their interval application in a fresh directory."""
+"""Build the interval bridge and the forward bound in a fresh directory."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -32,10 +32,13 @@ def main():
     paths = {k: lab/"dyadic_splits" for k in DYADIC}
     paths.update({k: lab/"three_part_splits" for k in TRIPLE})
     paths.update({k: args.cut.resolve() for k in CUT})
-    paths["IntervalBridge"] = HERE
+    paths.update({k: lab/"rounded_cuts" for k in ["MeshCut","IntervalCut"]})
+    reports = {"IntervalBridge": NAMES,
+               "Forward": ["short","growth","shell2","shell4","discount","block"]}
+    paths.update({k: HERE for k in reports})
     checksums = (HERE/"inputs.sha256").read_text("utf8").splitlines()
     expected = {name: h for h, name in (l.split() for l in checksums)}
-    check(set(expected) == {k+".lean" for k in paths if k != "IntervalBridge"}, "input list")
+    check(set(expected) == {k+".lean" for k in paths if k not in reports}, "input list")
     env = dict(os.environ, ELAN_TOOLCHAIN="leanprover/lean4:v4.35.0", LEAN_NUM_THREADS="1")
     def run(cmd, cwd):
         p = subprocess.run(cmd, cwd=cwd, env=env, stdout=subprocess.PIPE,
@@ -59,21 +62,21 @@ def main():
             name = k + ".lean"
             raw = (folder/name).read_bytes().replace(b"\r\n",b"\n")
             digest = hashlib.sha256(raw).hexdigest()
-            if k != "IntervalBridge":
+            if k not in reports:
                 check(digest == expected[name], "Upstream source changed: "+name)
             dest = work/name
             dest.parent.mkdir(exist_ok=True)
             dest.write_bytes(raw)
             print(digest, name, flush=True)
             output = run([args.lean, "-j1", "-DwarningAsError=true","-o",k+".olean",name],work)
-            if k == "IntervalBridge":
+            if k in reports:
                 print(output)
-                for thm in NAMES:
-                    match = re.search(r"'IntervalBridge\." + thm + r"' depends on axioms:\s*\[([^\]]*)\]",output)
+                for thm in reports[k]:
+                    match = re.search(r"'" + k + r"\." + thm + r"' depends on axioms:\s*\[([^\]]*)\]",output)
                     check(match is not None, "Missing dependency report for "+thm)
                     check(set(match[1].replace(" ","").split(",")) <=
                           {"propext","Classical.choice","Quot.sound"}, thm)
-        print("PASS",len(paths),"modules rebuilt from source and four dependency reports checked.")
+        print("PASS",len(paths),"modules rebuilt from source and ten dependency reports checked.")
 
 
 if __name__ == "__main__":

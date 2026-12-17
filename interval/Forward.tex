@@ -1,0 +1,251 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A forward bound for dyadic split losses},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\D}{\Delta}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\repo}[2]{\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/1f2ce09541a1b9e1afd17f9238d99274e04bd152/lab/#1}{#2}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\title{A forward bound for dyadic split losses\\in progression-free intervals}
+\author{Alexander Stephen Donahue\\[2pt]
+\small Independent Researcher, Spokane, Washington\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\maketitle
+\begin{abstract}
+For interval maxima avoiding arithmetic progressions of any fixed length
+$k\ge3$, consider the sum of the worst relative split losses over a block of
+closed dyadic shells. At the fixed coefficient $14$ of logarithmic density
+drop, we reduce the uniform additive bound from $43/25$ to $94417/56100$.
+For a block starting at length $m$, repeated copies of a cut total give a
+lower bound on its extremal value using the value at $64m$. A rounded
+integer certificate handles totals near a shell boundary. A discounted
+recurrence covers shorter blocks. The sharp constant remains unknown.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 11B25.
+Secondary 05D10, 11B75.\\
+\textbf{Keywords.} Arithmetic progressions, interval maxima, subadditivity, Lean 4.
+
+\section{Introduction}
+Fix an integer $k\ge3$. Write $r(n)=r_k(n)$ for the largest cardinality
+of a subset of $\{0,\ldots,n-1\}$ with no nonconstant $k$-term arithmetic
+progression. Set $r(0)=0$. For nonnegative integers $j,a,H$ define
+\begin{align*}
+ L_j&=\max_{\substack{x,y\in\N\\2^j\le x+y\le2^{j+1}}}
+       \left(\frac{r(x)+r(y)}{r(x+y)}-1\right),\\
+ S(a,H)&=\sum_{i=0}^{H-1}L_{a+i},&
+ \D(a,H)&=\log\frac{2^H r(2^a)}{r(2^{a+H})}.
+\end{align*}
+Logs are natural and $\N$ includes zero. Separate optima on the two pieces
+can overestimate the optimum on their union. How large can the accumulated
+overestimate be when the density changes little?
+
+\begin{theorem}\label{main}
+For every $k\ge3$ and $a,H\in\N$, writing $D=\D(a,H)$, we have
+\[
+ D\le S(a,H)\le\min\left\{\frac{43}{25}+\frac{168}{25}D,\quad
+                     \frac{94417}{56100}+14D\right\}.
+\]
+\end{theorem}
+The first upper bound is the rounded cuts theorem \cite{round}. The second
+improves the additive constant at coefficient $14$, the normalization of
+\cite{issue}. It gives the smaller bound for sufficiently small $D$.
+This is an estimate on an accumulated loss. It leaves open pointwise doubling
+and the asymptotic equivalent sought in Erd\H{o}s problem 142 \cite{problem}.
+
+\section{Preliminaries}
+Monotonicity, subadditivity and the tight packing inequality give
+\[
+ r(u)+r(v)\le r(n)\quad (0\le v\le u,\quad 2u+v\le n+1).
+\]
+For the last claim put the two sets at the ends of the interval. Any
+progression meeting both sets must have a step at least $u$, whereas two
+consecutive terms lie in one of the two sets. The case of an empty piece
+is immediate. For $u=0$ both pieces are empty.
+
+Write $F_j=r(2^j)$, $d_j=2-F_{j+1}/F_j$ and
+$\ell_j=\log(2F_j/F_{j+1})$. Thus $0\le d_j\le2\ell_j$ and
+$D=\sum_{i<H}\ell_{a+i}$. The cut at two equal pieces gives
+$L_j\ge e^{\ell_j}-1\ge\ell_j$, proving the lower bound. We use the rounded
+cuts estimate $L_j\le18/25$ and its stronger cut formulation
+$25(r(x)+r(y))\le43r(x+y)$ \cite{round}.
+
+For clarity we recall the three-piece allowance \cite{triple}. For $m=2^j$
+let $b_j F_j$ be the least nonnegative integer $B$ such that every partition
+of $sm$ into three nonnegative lengths has sum of its three optima at most
+$sF_j+B$, for $s=1,2$. The three-piece estimates give
+\begin{equation}\label{rec}
+ 0\le b_j\le1,\quad (2-d_j)b_{j+1}\le b_j+2d_j,\quad L_j\le b_j+d_j.
+\end{equation}
+Indeed for a partition of $m$, the two smaller pieces pack inside $m$.
+For $2m$ peel off $m$ if possible, otherwise all pieces have length at most
+$m$. A cover at $sm$ for $s\ge2$ extends to $(s+1)m$ by peeling $m$ from
+a largest piece. Applying this twice gives the cover at $4m$ and hence
+the recurrence after changing the baseline to $F_{j+1}$. Padding a cut to
+$2m$ and using subadditivity gives the last inequality. In particular
+\begin{equation}\label{shift}
+ 2b_{j+1}\le b_j+6\ell_j,\qquad L_j\le b_j+2\ell_j.
+\end{equation}
+
+\section{Formal proof}
+\subsection{A short range of totals}
+\begin{lemma}\label{short}
+For $x,y,m\in\N$ with $8(x+y)\le9m$,
+$13(r(x)+r(y))\le25r(m)$.
+\end{lemma}
+\begin{proof}
+Order $x\le y$ and put $F=r(m)$. If $2z\le m$, the cut at $(z,z)$ gives
+$50r(z)\le43F$. If $y\ge m$, remove $m$ from $y$. The two remainders
+pack inside length $2(x+y-m)\le m/4$, giving the bound $(1+43/50)F$.
+The same bound holds for $y<m$ and $2x\le m$.
+
+In the remaining case use a row $(M,X,Y)$ of Table~\ref{tab} with
+$Mx\le Xm$ and $My\le Ym$. Take the first row if $32x\le17m$, the
+second if this fails and $40x\le22m$, and the third otherwise. The
+conditions follow from $m/2<x\le y$ and $x+y\le9m/8$.
+
+Put $g(u)=\lfloor um/M+1/2\rfloor$ and $f_u=r(g(u))$.
+For $u+v=X$ the split $[u,v]_x$ means $r(x)\le f_u+f_v$.
+Indeed $g(u)+g(v)>x-1$. Similarly $[u,v]_y$ uses $u+v=Y$.
+For $u\ge v$ the join $(u,v)$ means $f_u+f_v\le f_{2u+v}$.
+The rounding errors belong to $(-1/2,1/2]$, so
+$2g(u)+g(v)-g(2u+v)<2$ and tight packing applies.
+In each row add all inequalities with the indicated multiplicities.
+Intermediate terms cancel, leaving the two coefficients shown in the
+last column since $f_M=F$. All three ratios are at most $25/13$.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+$(M,X,Y)$ & Weighted inequalities & Bound on $r(x)+r(y)$\\
+\midrule
+$(32,17,20)$ & $2[3,14]_x+4[4,13]_x+4[6,11]_x$ & $19F/10$\\
+ & $7[8,12]_y+3[10,10]_y$ &\\
+ & $2(4,3)+6(11,10)+7(12,8)$ &\\
+ & $4(13,6)+2(14,4)$ &\\
+\midrule
+$(40,22,24)$ & $4[5,17]_x+4[6,16]_x+4[8,14]_x$ & $23F/12$\\
+ & $7[8,16]_y+2[10,14]_y+3[12,12]_y$ &\\
+ & $2(5,5)+6(14,12)+2(15,10)$ &\\
+ & $11(16,8)+4(17,6)$ &\\
+\midrule
+$(64,36,37)$ & $4[9,27]_x+6[10,26]_x+3[18,18]_x$ & $25F/13$\\
+ & $[10,27]_y+6[12,25]_y+6[14,23]_y$ &\\
+ & $2(9,9)+6(23,18)+6(25,14)$ &\\
+ & $6(26,12)+7(27,10)$ &\\
+\bottomrule
+\end{tabular}
+\caption{Integer certificates for Lemma~\ref{short}. Each row group uses one grid.}
+\label{tab}
+\end{table}
+
+\subsection{Using a later endpoint}
+Put $m=2^a$ and $F=r(m)$. For $0\le i\le H$, the nonnegativity of each
+$\ell_j$ gives
+\begin{equation}\label{grow}
+ r(2^i m)\ge 2^i F e^{-D}\ge2^i F(1-D).
+\end{equation}
+\begin{lemma}
+If $H\ge6$ and $D\le1/32$, then
+\[
+ L_{a+1}\le8/17+3D,\qquad L_{a+2}\le8/33+3D .
+\]
+\end{lemma}
+\begin{proof}
+Take $q\in\{2,4\}$, $qm\le n=x+y\le2qm$, and write $P=r(x)+r(y)$,
+$T=r(n)$ and $c=1/(q+1/8)$. We show $P-T\le(c+3D)T$.
+
+If $n\le(q+1/8)m$, remove $m$ from either part at most $q-1$ times.
+If both parts are shorter than $m$ before the last removal, their remaining
+sum of optima is at most $2F$. Otherwise Lemma~\ref{short} applies after
+the removals. Subadditivity gives
+\[
+ P\le(q-1+25/13)F,\qquad T\ge qF(1-D).
+\]
+Here $q-1+25/13\le q(1+c)$, and
+$(1+c+3D)(1-D)\ge1+c$ since $2-c-3D\ge0$.
+
+Otherwise, for $q=2$ we have $16n+30m\ge64m$, and for $q=4$ we have
+$8n+31m\ge64m$. By subadditivity and \eqref{grow} at $i=6$,
+\[
+ T\ge(q+1/8-2qD)F.
+\]
+Pad $(x,y)$ by $2qm-n$. The cover of $2qm$ by the three-piece
+estimate has allowance at most $(2q+1)F$ including the baseline.
+Since $T+r(2qm-n)\ge r(2qm)$, \eqref{grow} yields
+\[
+ P-T\le(2q+1)F-r(2qm)\le(1+2qD)F.
+\]
+Finally the difference $(c+3D)(q+1/8-2qD)-(1+2qD)$ equals
+$D(q+3/8-2qc-6qD)$, nonnegative for both values of $q$ on this range.
+\end{proof}
+
+\subsection{Summation and endpoints}
+\begin{proof}[Proof of Theorem~\ref{main}]
+From \eqref{shift} a head-first induction gives
+\[
+ S(a,h)\le2(1-2^{-h})b_a+8\D(a,h).
+\]
+Indeed the coefficient $C$ on the next allowance changes to $1+C/2$
+and $2+3C\le8$ because $0\le C\le2$. For $1\le H\le5$ use
+$L_a\le18/25$ and apply the induction to the remaining at most four
+terms. Their coefficient on $b_{a+1}$ is at most $15/8$, so
+\[
+ S(a,H)\le18/25+15/16+8D.
+\]
+This suffices. An empty block contributes zero. For $D>1/32$ the
+first upper bound in the theorem implies the second directly.
+
+It remains to treat $H\ge6$ and $D\le1/32$. Iterating \eqref{shift}
+three times gives $2b_{a+3}\le1/4+6\D(a,3)$. The induction bound
+on the tail therefore gives $S(a+3,H-3)\le1/4+8D$. Combining this
+with the first shell cap and the preceding lemma yields
+\[
+ S(a,H)\le\underbrace{18/25+8/17+8/33+1/4}_{94417/56100}+14D.
+\]
+\end{proof}
+
+\section{Lean 4 verification architecture and scope}
+\begingroup\emergencystretch=3em
+The proof in \texttt{Forward.lean} imports \texttt{IntervalCut} from the
+pinned Dossier \cite{round}. The theorem \texttt{Forward.short} verifies the
+weighted inequalities with natural-number division. The declarations
+\texttt{growth}, \texttt{shell2} and \texttt{shell4} use the actual
+interval maximum and real logarithms. The finite estimate
+\texttt{discount} and the long-block argument meet in
+\texttt{Forward.block}. The first upper bound is separately available
+as \texttt{TwoCuts.block}. The replay checks Lean 4.35.0, pinned Mathlib
+and the axiom reports. The proof uses no optimization solver.\par\endgroup
+
+The lower example at $k=3$, $a=3$, $H=1$ has $r(8)=4$ and $r(16)=8$.
+Then $D=0$ while the split $(5,5)$ gives $2r(5)/r(10)-1=3/5$.
+The accompanying enumeration checks these finite data separately.
+Consequently the sharp additive constant at coefficient $14$ lies in
+$[3/5,94417/56100]$. We make no claim of optimality or priority.
+This preprint used AI assistance in exploration, formalization and writing.
+
+\begin{thebibliography}{9}
+\bibitem{round} A.\ S.\ Donahue, \repo{rounded_cuts}{Rounded cuts for
+progression-free interval maxima}, Erd\H{o}s 142 Frontier Dossier,
+\texttt{MeshCut.lean} and \texttt{IntervalCut.lean}, revision
+\texttt{1f2ce09541a1} (2026).
+\bibitem{triple} A.\ S.\ Donahue, \repo{three_part_splits}{Three-part
+splits}, \texttt{Three.lean} and \texttt{Ratios.lean}, with
+\repo{dyadic_splits}{dyadic split definitions}, same revision (2026).
+\bibitem{issue} A.\ S.\ Donahue,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/issues/2}{The
+additive split constant at coefficient 14}, Dossier issue 2 (2026).
+\bibitem{problem} T.\ F.\ Bloom (editor),
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s Problems, problem 142}.
+\end{thebibliography}
+\end{document}
