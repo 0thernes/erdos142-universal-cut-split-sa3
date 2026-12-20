@@ -2,24 +2,12 @@ module
 
 @[expose] public section
 
-/-!
-# Pillar 20A: Universal All-`Nat` Shattering of `Pair.lean`'s `4/5` Cut Bound to `31/40`
+/-! # A cut inequality for functions satisfying three structural laws
 
-Let `r : Nat → Nat` satisfy the three elementary structural laws common to EVERY
-progression-free interval maximum `r_k(N)` (`k ≥ 3`):
-  1. Monotonicity: `a ≤ b → r a ≤ r b`
-  2. Subadditivity: `r (a + b) ≤ r a + r b`
-  3. Tight gluing (`Gluing.lean`): `b ≤ a → 2*a + b ≤ n + 1 → r a + r b ≤ r n`
-
-From these three laws alone — with ZERO Mathlib, ZERO `N ≥ N_0` threshold, and ZERO
-floating-point arithmetic — we prove:
-  - `doubling_mesh`: `∀ N, 160 * r N ≤ 137 * r (2 * N)` (self-contained 54-part mesh replay)
-  - `universal_cut_thirty_one_fortieths`:
-      `∀ x y : Nat, 40 * (r x + r y) ≤ 71 * r (x + y)`
-    i.e., `L_j ≤ 31/40 = 0.775 < 4/5 = 0.800` (shattering `lab/three_part_splits/Pair.lean`
-    and immediately shattering `dossier#2`'s open intercept `[3/5, 9/5]` from `9/5 = 1.800`
-    down to `71/40 = 1.775`!).
--/
+Monotonicity, subadditivity and packing imply the mesh bound
+160 * r N ≤ 137 * r (2 * N) and the symmetric cut bound below.
+The interval application supplies these hypotheses for actual maxima.
+Dividing by r (x + y) requires a positive denominator. -/
 
 namespace CutSplitSA3.UniversalCut
 
@@ -106,9 +94,7 @@ theorem offset (hr : APExtremal r) {x y m z u : Nat}
   have hs : r y ≤ r (m - t) + r (t + z) := pieces hr (by omega)
   omega
 
-/-- Ordered universal cut theorem (`x ≤ y`): `40 * (r x + r y) ≤ 71 * r (x + y)`.
-    This shatters `Pair.lean`'s `5 * (r x + r y) ≤ 9 * r (x + y)` (`4/5 = 0.800`)
-    down to `L_j ≤ 31/40 = 0.775` for EVERY `k ≥ 3` and EVERY `x ≤ y : Nat`! -/
+/-- Ordered cut bound under APExtremal for x ≤ y. -/
 theorem ordered_cut_thirty_one_fortieths (hr : APExtremal r) {x y : Nat} (hxy : x ≤ y) :
     40 * (r x + r y) ≤ 71 * r (x + y) := by
   let m := (x + y) / 2
@@ -221,9 +207,7 @@ theorem ordered_cut_thirty_one_fortieths (hr : APExtremal r) {x y : Nat} (hxy : 
       hr.pack (a + z) (a + z) (2 * u) (Nat.le_refl _) (by omega)
     omega
 
-/-- Main Theorem 1: Unconditional symmetric universal cut bound shattering `Pair.lean`'s `4/5`:
-    for EVERY `r` satisfying `APExtremal r` (in particular EVERY `r_k` for all `k ≥ 3`) and
-    EVERY `x y : Nat`, `40 * (r x + r y) ≤ 71 * r (x + y)`, i.e. `L_j ≤ 31/40 = 0.775 < 4/5`. -/
+/-- Symmetric cut bound under APExtremal, including the zero-length cases. -/
 theorem universal_cut_thirty_one_fortieths (hr : APExtremal r) (x y : Nat) :
     40 * (r x + r y) ≤ 71 * r (x + y) := by
   by_cases hxy : x ≤ y
@@ -232,8 +216,7 @@ theorem universal_cut_thirty_one_fortieths (hr : APExtremal r) (x y : Nat) :
     rw [Nat.add_comm y x, Nat.add_comm (r y) (r x)] at h
     exact h
 
-/-- Corollary: Strict improvement over `Pair.lean`'s `4/5` (`31/40 < 4/5`) and `dossier#2`'s
-    `9/5` intercept (`71/40 < 9/5`). -/
+/-- Strict numerical comparisons with 4/5 and 9/5. -/
 theorem strictly_beats_pair_and_dossier2 :
     (31 : Nat) * 5 < 4 * 40 ∧ (71 : Nat) * 5 < 9 * 40 := by
   decide

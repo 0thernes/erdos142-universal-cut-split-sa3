@@ -3,31 +3,56 @@ name: Verify Lean 4.35.0 Proofs
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check source inventory, release metadata and statements
+        run: |
+          python3 -B -O scripts/check_release.py
+          python3 -B -O scripts/test_release.py
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            python3 -B -O scripts/check_release.py --tag "$GITHUB_REF_NAME"
+          fi
 
       - name: Install elan and Lean 4.35.0
         run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.35.0
 
-      - name: Build and verify Lean 4.35.0 proofs (zero Mathlib)
+      - name: Rebuild proofs and check all 20 dependency reports
         run: |
           lake build
+          lake env lean -DwarningAsError=true CutSplitSA3/VerifyAxioms.lean
+          lake env lean -DwarningAsError=true lean/Solution.lean
+          python3 -B -O scripts/check_release.py --lean
+          lake env leanchecker --fresh Solution
+          lake env leanchecker --fresh CutSplitSA3
+
+      - name: Check templates with five and two intentional placeholders
+        run: |
           lake build Challenge
           LEAN_PATH="" lean Challenge.lean
-          lake env leanchecker --fresh Solution && lake env lean -DwarningAsError=true CutSplitSA3/VerifyAxioms.lean && lake env lean -DwarningAsError=true lean/Solution.lean && lake env leanchecker --fresh CutSplitSA3
+          lake env lean lean/Challenge.lean
 
-      - name: Run independent non-Lean oracle
+      - name: Check rational certificate and finite interval examples
         run: |
-          python3 scripts/verify_cut_split_sa3.py
+          python3 -B -O scripts/verify_cut_split_sa3.py
+          python3 -B -O interval/check_small.py
 
       - name: Verify SHA-256 cryptographic manifest
         run: |

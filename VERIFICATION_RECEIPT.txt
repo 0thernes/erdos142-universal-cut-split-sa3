@@ -1,6 +1,7 @@
+Historical run only. Two local paths redacted. See ARCHIVE.md for limitations.
 === MULTI-KERNEL VERIFICATION RECEIPT: CutSplitSA3 ===
-Package: L:\Erdos 142\04_Research_Campaigns\10_HighStrangeness_Frontier\20_universal_cut_split_and_sa3_l3
-Toolchain: Lean 4.35.0 (C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin)
+Package: [local path redacted]
+Toolchain: Lean 4.35.0 [local path redacted]
 [PASS] lake build: exit=0 (7.04s)
 [PASS] VerifyAxioms (-DwarningAsError=true): exit=0 (0.86s)
 'CutSplitSA3.UniversalCut.doubling_mesh' depends on axioms: [propext, Quot.sound]

@@ -10,8 +10,7 @@ open CutSplitSA3.UniversalCut
 open CutSplitSA3.DyadicSlopeAndTightness
 open CutSplitSA3.SA3AndLasserre23
 
-/-- 1. Universal All-`Nat` Cut Bound (`40*(r x + r y) ≤ 71*r(x+y)`, shattering `Pair.lean`'s `4/5`
-    to `31/40 = 0.775`) and Simultaneous World-Record Dyadic Split Telescoping (`71/40 + (337/50)*Δ`)! -/
+/-- Cut and rational telescoping inequalities. -/
 theorem universal_cut_and_dyadic_record :
     (∀ (r : Nat → Nat), APExtremal r → ∀ x y : Nat, 40 * (r x + r y) ≤ 71 * r (x + y)) ∧
     (∀ (N : Nat) (d b l : Nat → Rat),
@@ -21,8 +20,7 @@ theorem universal_cut_and_dyadic_record :
       sumRat l N ≤ 71 / 40 + (337 / 50) * sumRat (fun j => 2 * d j / (4 - d j)) N) := by
   sorry
 
-/-- 2. Universal Nonlinear Lower Bound (`19897/2960` at cap `31/40`), Universal Scalar Intercept
-    Tightness (`1 + α`), `SA_3` 12-Triple Zero-Sum Cancellation, and `L_3^+(Z_23) < L_2^+(Z_23)`! -/
+/-- Slope obstruction, geometric identity and two arithmetic checks. -/
 theorem tightness_sa3_and_lasserre23 :
     (∀ (Φ : Rat → Rat) (C : Rat),
       (∀ d b c l : Rat,

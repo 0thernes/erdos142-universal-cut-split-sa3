@@ -1,6 +1,13 @@
 """Independent small-interval check. Uses only Python's standard library."""
 from fractions import Fraction
-from math import log
+
+def log_bounds(ratio, terms=16):
+    # log(r)=2*atanh(t), t=(r-1)/(r+1). Bound the positive remainder geometrically.
+    check(ratio >= 1)
+    t = (ratio-1)/(ratio+1)
+    lower = 2*sum((t**(2*i+1)/(2*i+1) for i in range(terms)), Fraction(0))
+    upper = lower + 2*t**(2*terms+1)/((2*terms+1)*(1-t*t))
+    return lower, upper
 
 
 def maxima(k, n):
@@ -30,8 +37,14 @@ def main():
     check(Fraction(8,3) + Fraction(5,2) + Fraction(168,25) == Fraction(1783,150))
     check(Fraction(13,60) - Fraction(1,4) == -Fraction(1,30))
     blocks = lines = 0
+    check(log_bounds(Fraction(1)) == (0, 0))
     for k in range(3, 7):
         r = maxima(k, 16)
+        for n in range(9):
+            check(160*r[n] <= 137*r[2*n])
+        for n in range(17):
+            for x in range(n+1):
+                check(40*(r[x]+r[n-x]) <= 71*r[n])
         L = [max(Fraction(r[x] + r[n-x], r[n]) - 1
                  for n in range(2**j, 2**(j+1)+1) for x in range(n+1))
              for j in range(4)]
@@ -56,16 +69,12 @@ def main():
             for h in range(5-a):
                 loss = sum(L[a:a+h], Fraction(0))
                 ratio = Fraction((1 << h) * r[1 << a], r[1 << (a+h)])
-                # For positive drops this is a floating-point smoke test only.
-                if ratio == 1:
-                    check(0 <= loss <= Fraction(81,50))
-                    if h >= 3:
-                        check(loss <= Fraction(81,50)-Fraction(1,30*(1 << (h-3))))
-                else:
-                    drop = log(ratio)
-                    check(drop-1e-12 <= loss <= 81/50+(1783/150)*drop+1e-12)
-                    if h >= 3 and drop <= 1/32:
-                        check(loss <= 81/50-2**(3-h)/30+(1783/150)*drop+1e-12)
+                lo, hi = log_bounds(ratio)
+                check(hi <= loss <= Fraction(81,50)+Fraction(1783,150)*lo)
+                check(loss <= Fraction(43,25)+Fraction(168,25)*lo)
+                if h >= 3 and lo <= Fraction(1,32):
+                    # This also tests ambiguous threshold cases, conservatively.
+                    check(loss <= Fraction(81,50)-Fraction(1,30*(1 << (h-3)))+Fraction(1783,150)*lo)
                 blocks += 1
     print("PASS", lines, "affine inequalities, negative control rejected")
     print("PASS", blocks, "blocks, k=3..6, endpoint at most 16")

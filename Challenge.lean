@@ -27,17 +27,17 @@ def geomTailSum : Nat → Nat
   | 0 => 0
   | n + 1 => 2 * geomTailSum n + 1
 
-/-- Universal 54-part doubling mesh: `160 * r(N) ≤ 137 * r(2*N)` for all `N : Nat`. -/
+/-- Mesh inequality under the three structural hypotheses. -/
 theorem target_doubling_mesh (r : Nat → Nat) (hr : APExtremal r) (N : Nat) :
     160 * r N ≤ 137 * r (2 * N) := by
   sorry
 
-/-- Universal all-`Nat` cut bound shattering `4/5`: `40 * (r(x) + r(y)) ≤ 71 * r(x + y)` (`L_j ≤ 31/40`). -/
+/-- Symmetric cut inequality under the same hypotheses. -/
 theorem target_universal_cut_31_40 (r : Nat → Nat) (hr : APExtremal r) (x y : Nat) :
     40 * (r x + r y) ≤ 71 * r (x + y) := by
   sorry
 
-/-- Simultaneous world-record dyadic split telescoping bound (`71/40 + (337/50) * Δ`, `337/50 = 6.74 < 6.7515`). -/
+/-- Rational recurrence with cap 31/40 and slope 337/50. -/
 theorem target_nonlinear_telescoping_337_50 (N : Nat) (d b l : Nat → Rat)
     (hd0 : ∀ j, 0 ≤ d j) (hd2 : ∀ j, d j < 2)
     (hb0 : ∀ j, 0 ≤ b j) (hb1 : ∀ j, b j ≤ 1)
@@ -47,7 +47,7 @@ theorem target_nonlinear_telescoping_337_50 (N : Nat) (d b l : Nat → Rat)
     sumRat l N ≤ 71 / 40 + (337 / 50) * sumRat (fun j => 2 * d j / (4 - d j)) N := by
   sorry
 
-/-- Universal nonlinear lower bound under the `31/40` cap: for EVERY function `Φ : Rat → Rat`, `C ≥ 19897/2960`. -/
+/-- Necessary slope for a potential valid on every admissible step. -/
 theorem target_universal_lower_bound_19897_2960 (Φ : Rat → Rat) (C : Rat)
     (hvalid : ∀ d b c l : Rat,
       0 ≤ d → d < 2 → 0 ≤ b → b ≤ 1 → 0 ≤ c → c ≤ 1 →
@@ -56,7 +56,7 @@ theorem target_universal_lower_bound_19897_2960 (Φ : Rat → Rat) (C : Rat)
     (19897 : Rat) / 2960 ≤ C := by
   sorry
 
-/-- Exact universal scalar intercept tightness `1 + α` across every zero-loss trajectory. -/
+/-- Finite geometric identity for natural numbers. -/
 theorem target_scalar_intercept_tightness (A Q m : Nat) :
     A * 2 ^ m + Q * geomTailSum m + Q = (Q + A) * 2 ^ m := by
   sorry

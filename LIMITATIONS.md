@@ -1,13 +1,10 @@
-# Honest Verification Boundaries & Limitations — `CutSplitSA3`
+# Interpretation and open questions
 
-- Erdős Problem #142 remains OPEN; this work improves universal cut and dyadic-split telescoping inequalities and certifies exact LP/SDP hierarchy separations.
-- Closing the remaining open SA_3(H_3) bracket [952/2475, 7776/20165] (with 139,306 dual rows locked) and solving AGL(1, Z_p)-reduced L_3(Z_p) SDPs up to p = 101 remain open computational frontiers.
-- In SA3AndLasserre23, the 12-triple sum, gap width, and exact 23A/B rational bounds are kernel-checked; primal LP jumps and PSD verification of the (A, B) Gram matrices are external companion computations.
-- Preprint status: not peer reviewed.
+* The results bound split losses. This AI-assisted preprint makes no claim of a solution to [Erdős problem 142](https://www.erdosproblems.com/142), priority, or external peer review.
+* The standalone cut proof assumes three structural properties. The [interval application](interval/IntervalBridge.lean) proves those properties for progression-free interval maxima when k ≥ 3.
+* The two-step obstruction quantifies over functions from the rationals to the rationals and all admissible steps. Realizing every such step with actual sets is unproved. The numerical difference between sufficient and necessary slopes remains. Comparisons across different caps do not establish optimality.
+* The scalar identity in Lean concerns natural numbers. The limiting deduction in the [paper](paper/main.pdf) uses positive denominators and the zero-drop trajectory. The actual-interval witness gives a separate necessary additive constant of 3/5. The exact best constant at coefficient 14 is unresolved here.
+* The optimization examples check only integer identities and inequalities. Deducing a hierarchy separation needs the precise optimization problems, a map from coefficients to feasible solutions, objective identities, and appropriate positivity proofs. The repository does not supply those implications. Earlier distribution language about optimization records and percentages is unsupported by these Lean statements.
+* A digest detects changed bytes against a trusted reference. It cannot establish authorship, a deposit date, independent mathematical review, or coverage of external computations. See [archive evidence](ARCHIVE.md).
 
-## AI-Assistance Disclosure
-AI-assisted mathematical exploration, Lean 4 proof engineering, and AMS-LaTeX typesetting were performed under the direction and verification oversight of the author (Alexander Stephen Donahue). The original library has separate kernel and oracle records. The interval extensions use Lean 4.35.0 and pinned Mathlib. The small Python enumeration checks a finite witness and examples. It does not verify the universal bound.
-
-## Quantifiers
-
-The scalar lower bound concerns the recurrence model. It provides no lower bound on the best slope for interval maxima without a realizability argument. The [interval application](interval/) proves an upper bound.
+Alexander Stephen Donahue is the named author. AI tools assisted with mathematical exploration, Lean, Python, writing, typesetting and this audit. The current verification commands and historical records have different scopes.

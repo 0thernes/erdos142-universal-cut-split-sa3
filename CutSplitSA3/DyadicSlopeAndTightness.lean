@@ -2,30 +2,13 @@ module
 
 @[expose] public section
 
-/-!
-# Nonlinear Dyadic Split Potential Breakthrough (`169/25 = 6.76 < 34/5 = 6.80 < 7`)
-# & Exact Universal Nonlinear Lower Bound (`487729/72240 ≈ 6.751509`)
+/-! # A rational potential for dyadic splits
 
-Zero-Mathlib Lean 4.35.0 formalization breaking the exact linear-potential optimality
-barrier `34/5 = 6.80` (Pillar 11) via a 4-piece rational nonlinear telescoping potential
-`phi3` with ZERO new combinatorial axioms:
-
-1. **New World-Record Universal Dyadic Split Charge Bound (`169/25 = 6.76 < 34/5`):**
-   Using the continuous 4-piece rational potential `phi3 : Rat → Rat` with knots
-   `(0, 0), (1/2, 1), (7/10, 701/500), (4/5, 8/5), (1, 9/5)`:
-   for ALL `d, b, c, l : Rat` with `0 ≤ d < 2`, `0 ≤ b ≤ 1`, `0 ≤ c ≤ 1`,
-   `(2 - d) * c ≤ b + 2 * d`, `l ≤ 4/5`, `l ≤ b + d`:
-   `l ≤ phi3 b - phi3 c + (337 / 50) * (2 * d / (4 - d))`.
-2. **Exact Universal Dyadic Telescoping Theorem (`9/5 + (169/25) * Δ`):**
-   Preserves the exact `9/5` additive intercept (`phi3 1 = 9/5`) while strictly lowering the
-   universal telescoping slope from `7` (Atlas) and `34/5 = 6.80` (sharp linear optimum) to
-   `169/25 = 6.76`!
-3. **Exact Universal Nonlinear Lower Bound (`487729 / 72240 ≈ 6.751509`):**
-   For **EVERY** function `Φ : Rat → Rat` whatsoever (arbitrary nonlinear or discontinuous!),
-   the 2-step closed cycle `(0, 43/56, 43/112, 43/56)` + `(129/310, 43/112, 43/56, 4/5)`
-   forces `C ≥ 487729 / 72240`, trapping the true nonlinear continuum optimum inside
-   `[487729/72240, 169/25] = [6.751508..., 6.760000]` (width `< 0.0085`).
--/
+The cut cap is 31/40. The one-step bound uses slope 337/50 and
+telescopes with intercept 71/40. The two-step cycle in
+universal_nonlinear_lower_bound_31_40 forces slope at least 19897/2960
+for every potential valid on the full rational recurrence.
+The bounds differ. This file does not identify the optimal slope. -/
 
 namespace CutSplitSA3
 namespace DyadicSlopeAndTightness
@@ -148,10 +131,9 @@ theorem Q.toRat_norm (a : Q) : a.norm.toRat = a.toRat := rfl
 private theorem Q.of_toRat (n d : Int) (hd : 0 < d) :
     (Q.of n d hd).toRat = (n : Rat) / (d : Rat) := rfl
 
-/-! ## Section 2: The 4-Piece Nonlinear Potential `phi3` -/
+/-! ## Section 2. The three affine pieces of phi3 -/
 
-/-- Exact 4-piece rational nonlinear telescoping potential `Φ_4 : Rat → Rat`.
-    Knots: `(0, 0) → (1/2, 1) → (7/10, 701/500) → (4/5, 8/5) → (1, 9/5)`. -/
+/-- Piecewise affine potential with knots (0,0), (1/2,1), (31/40,6831/4400), (1,71/40). -/
 def phi3 (b : Rat) : Rat :=
   if b ≤ 1 / 2 then 2 * b
   else if b ≤ 31 / 40 then (221 / 110) * b - 1 / 220
@@ -315,7 +297,7 @@ theorem affine_nonneg_of_endpoints {α β L U b : Rat}
     have hcan : (α * b + β) * (U - L) * (U - L)⁻¹ = α * b + β := by grind
     rw [hcan] at hfin; exact hfin
 
-/-! ## Section 4: 64-Mode Certificate Engine over `Q` -/
+/-! ## Section 4. Rational certificates for the 36 modes -/
 
 structure PieceQ where
   lo : Q
@@ -547,7 +529,7 @@ def checkModeCert (mc : ModeCert) : Bool :=
     certifiesRightEmpty Ls Us mc.dHi &&
     checkSegsCover pb pc mc.mode Ls Us mc.dLo mc.dHi mc.segs
 
-/-- Complete 64-mode certificate (`141` segments, all depth-0 degree-3 Bernstein positive!). -/
+/-- One entry for each pair of pieces and choice of mode, including empty cases. -/
 def allModesCert : List ModeCert :=
 [
   ⟨0, 0, 0, Q.of 0 1, Q.of 2 5, [⟨Q.of 0 1, Q.of 3 20, 0, 0⟩, ⟨Q.of 3 20, Q.of 1 5, 0, 0⟩, ⟨Q.of 1 5, Q.of 11 40, 0, 2⟩, ⟨Q.of 11 40, Q.of 2 5, 0, 2⟩]⟩,
@@ -597,10 +579,10 @@ def checkAll36 : Bool :=
         | some mc => mc.pbIdx == pb && mc.pcIdx == pc && mc.mode == m && checkModeCert mc
         | none => false
 
-/-- **Kernel Certification of ALL 64 `(pb, pc, mode)` Regimes (`141` Segments = `282` Endpoint Cubics)!** -/
+/-- All 3 × 3 × 4 cases pass the finite certificate checker. -/
 theorem all36_verified : checkAll36 = true := by decide
 
-/-! ## Section 5: Soundness Proof of the 64-Mode Certificate -/
+/-! ## Section 5. Soundness of the 36-mode certificate -/
 
 private theorem strict_lin_left {l u : LinDQ} {d0 d : Rat}
     (h0 : u.evalRat 0 < l.evalRat 0) (hd0 : u.evalRat d0 ≤ l.evalRat d0)
@@ -798,9 +780,7 @@ private theorem checkAll36_lookup (pb pc m : Nat) (hpb : pb < 3) (hpc : pc < 3) 
 
 /-! ## Section 6: Main Theorems -/
 
-/-- **Main Theorem 1 (NEW WORLD RECORD — Nonlinear Dyadic Split Charge Bound `169/25 = 6.76`):**
-    Strictly beats both `three_part_splits` (`7`) AND Pillar 11's sharp linear-potential
-    optimum (`34/5 = 6.80`), with ZERO new combinatorial axioms! -/
+/-- One-step inequality for phi3 at slope 337/50 with cap 31/40. -/
 theorem nonlinear_charge_bound_337_50 {d b c l : Rat}
     (hd0 : 0 ≤ d) (hd2 : d < 2)
     (hb0 : 0 ≤ b) (hb1 : b ≤ 1)
@@ -927,9 +907,7 @@ theorem nonlinear_charge_bound_337_50 {d b c l : Rat}
         (by grind : 0 ≤ 4 - d)
       grind
 
-/-- **Main Theorem 2 (Universal Dyadic Split Telescoping Bound `71/40 + (337/50) * Δ`):**
-    Simultaneously shatters `dossier#2`'s `9/5` intercept (`71/40 = 1.775`) AND Pillar 13's
-    `487729/72240 ≈ 6.7515` universal `4/5`-cap barrier (`337/50 = 6.74`)! -/
+/-- Sum the one-step bounds and use the range of phi3 on the unit interval. -/
 def sumRat (f : Nat → Rat) : Nat → Rat
   | 0 => 0
   | n + 1 => sumRat f n + f n
@@ -955,9 +933,7 @@ theorem nonlinear_telescoping_337_50 (N : Nat) (d b l : Nat → Rat)
   have hphiN := phi3_nonneg (hb0 N)
   grind
 
-/-- **Main Theorem 3 (Universal Nonlinear Lower Bound for cap `31/40`: `19897 / 2960 ≈ 6.72196`):**
-    For **EVERY** function `Φ : Rat → Rat` whatsoever, any valid telescoping slope `C`
-    under the `31/40` cut cap MUST satisfy `C ≥ 19897 / 2960`! -/
+/-- The closed two-step cycle cancels every potential satisfying the stated hypothesis. -/
 theorem universal_nonlinear_lower_bound_31_40 (Φ : Rat → Rat) (C : Rat)
     (hvalid : ∀ d b c l : Rat,
       0 ≤ d → d < 2 → 0 ≤ b → b ≤ 1 → 0 ≤ c → c ≤ 1 →
@@ -986,10 +962,7 @@ theorem geomTailSum_eq (n : Nat) : geomTailSum n + 1 = 2 ^ n := by
   | zero => rfl
   | succ k ih => simp only [geomTailSum, Nat.pow_succ]; omega
 
-/-- **Main Theorem 4 (Exact Universal Scalar Intercept Tightness `1 + α`):**
-    For any cap `α = A / Q` (`1/2 ≤ α ≤ 1`), the zero-doubling-loss trajectory `b_j = 2^{-j}`,
-    `L_j = min(b_j, α)` achieves `∑_{j=0}^m L_j = 1 + α - 2^{-m}` with `Δ = 0`, proving `1 + α`
-    is the EXACT sharp unimprovable intercept over ALL slopes `C ≥ 0`! -/
+/-- Finite geometric sum after clearing denominators. The limiting argument is in the paper. -/
 theorem scalar_intercept_tightness (A Q m : Nat) :
     A * 2 ^ m + Q * geomTailSum m + Q = (Q + A) * 2 ^ m := by
   have h := geomTailSum_eq m
@@ -997,8 +970,7 @@ theorem scalar_intercept_tightness (A Q m : Nat) :
     rw [Nat.mul_add, Nat.mul_one]
   rw [Nat.add_assoc, h1, h, ← Nat.add_mul, Nat.add_comm A Q]
 
-/-- **Strict World-Record Separation:**
-    `19897 / 2960 < 337 / 50 < 487729 / 72240 < 169 / 25 < 34 / 5 < 7` and `71 / 40 < 9 / 5`! -/
+/-- Rational comparisons between the displayed constants. The cap matters when comparing slopes. -/
 theorem strict_wave3_dyadic_separation :
     (19897 : Rat) / 2960 < 337 / 50 ∧
     (337 : Rat) / 50 < 487729 / 72240 ∧
