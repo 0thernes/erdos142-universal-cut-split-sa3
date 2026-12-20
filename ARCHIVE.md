@@ -1,6 +1,6 @@
 # Release and archive corrections
 
-The last tagged software here is [v1.3.0](https://github.com/0thernes/erdos142-universal-cut-split-sa3/tree/f267d5778b378dc10f18eca9d1e214e062be088c). Cite the exact Git commit for changes on main after that tag. The revised [manuscript](paper/main.pdf), [source](paper/main.tex) and checks are unreleased corrections. They have no new DOI or timestamp claim.
+The previous release was [v1.3.0](https://github.com/0thernes/erdos142-universal-cut-split-sa3/tree/f267d5778b378dc10f18eca9d1e214e062be088c). Cite the exact Git commit for changes on main after that tag. The revised [manuscript](paper/main.pdf), [source](paper/main.tex) and checks are included from v1.4.0 onward. They have no new DOI or timestamp claim.
 
 ## Version labels
 

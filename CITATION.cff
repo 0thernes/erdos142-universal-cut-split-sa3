@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this formalization or preprint, please cite it as below."
 type: software
 title: "Dyadic split losses for progression-free sets, rational certificates and their interval application"
-version: "1.3.0"
-date-released: "2026-12-17"
+version: "1.4.0"
+date-released: "2026-12-20"
 authors:
   - family-names: "Donahue"
     given-names: "Alexander Stephen"

@@ -1,0 +1,106 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The intercept of a rational dyadic recurrence},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Q}{\mathbb Q}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\title{The intercept of a rational dyadic recurrence}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{20 December 2026}
+\maketitle
+\begin{abstract}
+We specify the slope in a scalar optimality assertion for relative
+split losses. At cap $31/40$ and slope $337/50$, a rational intercept
+works for every admissible trajectory precisely when it is at least
+$71/40$. A zero-charge trajectory proves necessity for any slope.
+At slope zero no finite intercept works. The proof separates scalar
+trajectories from those furnished by progression-free intervals.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 05D10. Secondary 11B25, 68V15.
+
+\section{Introduction and preliminaries}
+When a bound has the form $A+C\sum_j w_j$, an example with zero
+total weight can force a lower bound on $A$ independently of $C$.
+It cannot establish that the same $A$ works at every $C$. We correct
+the scope of the intercept assertion in the original note \cite{core}.
+
+Let $\alpha,A,C\in\Q$. Consider rational sequences $d,b,\ell$ indexed
+by the nonnegative integers satisfying, for every $j$,
+\begin{align*}
+ 0\le d_j<2,\qquad 0\le b_j\le1,\qquad
+ (2-d_j)b_{j+1}&\le b_j+2d_j,\\
+ \ell_j&\le\min(\alpha,b_j+d_j).
+\end{align*}
+There is no lower bound on $\ell_j$. Write $\V(\alpha,A,C)$ when
+every such triple and every nonnegative integer $N$ satisfy
+\[
+ \sum_{j<N}\ell_j \le A+C\sum_{j<N}\frac{2d_j}{4-d_j}.
+\]
+Every denominator is positive. The empty sum is allowed.
+
+\begin{theorem}
+For $1/2\le\alpha\le1$, validity implies $1+\alpha\le A$. In particular
+\[
+ \V(31/40,A,337/50)\quad\Longleftrightarrow\quad 71/40\le A.
+\]
+In contrast, $\V(31/40,A,0)$ fails for every $A\in\Q$.
+\end{theorem}
+
+\section{Formal proof}
+\begin{proof}
+Set $d_j=0$, $b_j=2^{-j}$ and $\ell_0=\alpha$, with
+$\ell_j=2^{-j}$ for $j\ge1$. These trajectories are admissible since
+$2b_{j+1}=b_j$, $\alpha\le1$ and $2^{-j}\le1/2\le\alpha$ for $j\ge1$.
+At $N=n+1$ the weight vanishes and induction gives
+\[
+  \sum_{j=0}^n \ell_j=1+\alpha-2^{-n}.
+\]
+If $A<1+\alpha$, choose $n$ with $2^{-n}<1+\alpha-A$.
+This contradicts validity. The reverse implication at the stated
+cap and slope follows from the rational telescoping theorem \cite{core}
+and monotonicity in $A$.
+
+For the final assertion take $d_j=b_j=1$ and $\ell_j=1/2$ throughout.
+The transition reduces to $1\le3$ and the loss is below the cap.
+At $C=0$ the bound would imply $N/2\le A$ for all $N$. Choose $N>2A$.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+The companion \texttt{ScalarWitness.lean} imports the same rational
+prefix sum and recurrence theorem used by the interval bridge.
+The definition \texttt{Valid} quantifies over all horizons and
+sequences. The lemma \texttt{total} checks the exact finite sum.
+The theorem \texttt{necessary} checks admissibility and constructs the
+contradictory horizon. Theorems \texttt{fixedSlope} and
+\texttt{zeroSlope} give the other two conclusions. The proof uses
+Lean 4.35.0 and the pinned Mathlib environment in the accompanying
+replay. The integer identity in the core alone checks only the
+cleared finite sum.
+
+\section{Limits of the conclusion}
+For the actual maximum $r_k(n)$ on a progression-free interval, the
+sequence of losses and its allowed transitions obey additional restrictions.
+There is no construction here of sets realizing these abstract trajectories.
+The smaller intercept $81/50$ at slope $14$ for actual intervals
+\cite{affine} is therefore compatible with the scalar result. The least
+interval intercept and the asymptotic equivalent in Erd\H{o}s problem 142
+remain open. This AI-assisted preprint makes no priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{core} A.\ S.\ Donahue,
+\href{https://github.com/0thernes/erdos142-universal-cut-split-sa3/tree/f267d5778b378dc10f18eca9d1e214e062be088c}{Dyadic split losses for progression-free sets},
+version 1.3.0, core module \texttt{DyadicSlopeAndTightness},
+theorem \texttt{nonlinear\_telescoping\_337\_50} (2026).
+\bibitem{affine} A.\ S.\ Donahue,
+\href{https://github.com/0thernes/erdos142-universal-cut-split-sa3/blob/f267d5778b378dc10f18eca9d1e214e062be088c/interval/Affine.pdf}{An affine bound and the cost of interval splits for progression-free sets},
+Theorem 1 (2026).
+\end{thebibliography}
+\end{document}

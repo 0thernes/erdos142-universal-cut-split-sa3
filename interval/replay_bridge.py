@@ -1,4 +1,4 @@
-"""Build the bridge, forward and affine bounds in a fresh directory."""
+"""Build the bridge, forward affine bounds and scalar witness in a fresh directory."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -20,6 +20,22 @@ def check(ok, msg):
         raise RuntimeError(msg)
 
 
+def check_reports(output, namespace, names):
+    """Accept exactly the requested qualified declarations, once each."""
+    pat = re.compile(r"'([^'\n]+)' (?:does not depend on any axioms|"
+                     r"depends on axioms:\s*\[([^\]]+)\])")
+    check(not pat.sub("", output).strip(), "Unrecognized Lean output")
+    entries = pat.findall(output)
+    expected = [namespace + "." + name for name in names]
+    check(len(expected) == len(set(expected)), "Duplicate target")
+    check([n for n, _ in entries] == expected, "Unexpected dependency reports for " + namespace)
+    for name, raw in entries:
+        deps = [a.strip() for a in raw.split(",")] if raw else []
+        check(len(set(deps)) == len(deps), "Repeated axiom for " + name)
+        check(set(deps) <= {"propext", "Classical.choice", "Quot.sound"},
+              "Unexpected axiom for " + name)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mathlib", required=True, type=Path)
@@ -35,10 +51,12 @@ def main():
     paths.update({k: lab/"rounded_cuts" for k in ["MeshCut","IntervalCut"]})
     reports = {"IntervalBridge": NAMES,
                "Forward": ["short","growth","shell2","shell4","discount","block"],
-               "Affine": ["line","copies_gap","shell","discount","refined","block","slope14"]}
+               "Affine": ["line","copies_gap","shell","discount","refined","block","slope14"],
+               "ScalarWitness": ["total","necessary","fixedSlope","zeroSlope"]}
     paths.update({k: HERE for k in reports})
     checksums = (HERE/"inputs.sha256").read_text("utf8").splitlines()
     expected = {name: h for h, name in (l.split() for l in checksums)}
+    check(len(expected) == len(checksums), "Duplicate input path")
     check(set(expected) == {k+".lean" for k in paths if k not in reports}, "input list")
     env = dict(os.environ, ELAN_TOOLCHAIN="leanprover/lean4:v4.35.0", LEAN_NUM_THREADS="1")
     def run(cmd, cwd):
@@ -73,12 +91,9 @@ def main():
             if k in reports:
                 print(output)
                 namespace = "AffineCut" if k == "Affine" else k
-                for thm in reports[k]:
-                    match = re.search(r"'" + namespace + r"\." + thm + r"' depends on axioms:\s*\[([^\]]*)\]",output)
-                    check(match is not None, "Missing dependency report for "+thm)
-                    check(set(match[1].replace(" ","").split(",")) <=
-                          {"propext","Classical.choice","Quot.sound"}, thm)
-        print("PASS",len(paths),"modules rebuilt from source and 17 dependency reports checked.")
+                check_reports(output, namespace, reports[k])
+        print("PASS",len(paths),"modules rebuilt from source and",
+              sum(map(len, reports.values())), "dependency reports checked.")
 
 
 if __name__ == "__main__":

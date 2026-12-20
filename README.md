@@ -3,7 +3,7 @@
 **Author:** Alexander Stephen Donahue (`0_0@0thernes.art`) — Independent Researcher, Spokane, Washington, USA  
 **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **Repository:** [https://github.com/0thernes/erdos142-universal-cut-split-sa3](https://github.com/0thernes/erdos142-universal-cut-split-sa3)  
 **Status:** Preprint (not peer reviewed). Erdős Problem #142 remains **OPEN**.  
-**Last release 1.3.0** · main includes unreleased corrections · Lean 4.35.0 · The standalone library uses Lean core. The [interval application](interval/README.md) also uses pinned Mathlib.
+**Version 1.4.0** · Lean 4.35.0 · The standalone library uses Lean core. The [interval application](interval/README.md) also uses pinned Mathlib.
 
 [Revised core paper](paper/main.pdf) · [TeX](paper/main.tex) · [Claims and evidence](CLAIMS.md) · [Reproduce](REPLICATION.md) · [Archive corrections](ARCHIVE.md)
 
@@ -55,6 +55,12 @@ python3 -B -O interval/check_small.py
 The [full instructions](REPLICATION.md) include fresh kernel replay and the [separate Mathlib build](interval/README.md#rebuild). The [root solution](Solution.lean) proves the five [comparator targets](comparator.json). The two [auxiliary statements](lean/Solution.lean) have a different scope. See [statement fidelity](STATEMENT_FIDELITY.md).
 
 The examples about Sherali–Adams and Lasserre verify arithmetic on supplied numbers. A proof of separation would require further evidence. See [limitations](LIMITATIONS.md) and the [historical archive guide](ARCHIVE.md) before relying on earlier wording in the distribution files.
+
+## The exact scalar intercept
+
+For the rational recurrence at cap $31/40$ and slope $337/50$, an intercept $A$ works for every horizon **if and only if** $A\ge71/40$. A zero-charge trajectory proves necessity. The same intercept cannot work at every slope. At slope zero, even a constant sequence of losses $1/2$ has unbounded total. The actual interval problem has extra constraints.
+
+[Theorem and counterexample](interval/ScalarWitness.lean) · [Paper](interval/ScalarWitness.pdf) · [Source](interval/ScalarWitness.tex) · [Replay](interval/README.md#rebuild)
 
 ## Licensing
 

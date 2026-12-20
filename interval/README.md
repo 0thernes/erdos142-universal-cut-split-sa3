@@ -1,5 +1,17 @@
 # Interval theorems and verification
 
+## Sharp intercept for the scalar recurrence
+
+[Proof in Lean](ScalarWitness.lean) · [Paper](ScalarWitness.pdf) · [LaTeX](ScalarWitness.tex)
+
+For rational $A,C,\alpha$, let `Valid` mean that the recurrence in the note satisfies the bound $A+C\sum_{j<N}2d_j/(4-d_j)$ on total loss for every horizon and every admissible trajectory.
+
+* `total` and `necessary` show that $A\ge1+\alpha$ is necessary for $1/2\le\alpha\le1$, for every slope. With $d_j=0$ and $b_j=2^{-j}$ the sum through index $n$ is $1+\alpha-2^{-n}$.
+* `fixedSlope` proves sufficiency as well at $\alpha=31/40$ and $C=337/50$. The least scalar intercept is exactly $71/40$.
+* `zeroSlope` disproves sufficiency for arbitrary slopes. At $C=0$, the choice $b_j=d_j=1$ and loss $1/2$ gives unbounded sums.
+
+The finite identity in the standalone core checks the cleared arithmetic. This companion checks the hypotheses, horizon choice and quantifiers. The scalar witnesses need not be realized by progression-free sets. The interval question below uses a logarithmic charge and a smaller class of trajectories.
+
 ## Version 1.3.0
 
 [Affine theorem](Affine.lean) · [Paper](Affine.pdf) · [LaTeX](Affine.tex) · [Small example](check_small.py)
@@ -53,9 +65,10 @@ git -C ../dossier checkout --detach 1f2ce09541a1b9e1afd17f9238d99274e04bd152
 git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4
 git -C ../mathlib4 checkout --detach 56a005855ea17e0b0958f73ec801ae140b0a1679
 (cd ../mathlib4 && lake exe cache get Mathlib.Combinatorics.Additive.AP.Three.Behrend Mathlib.Analysis.SpecificLimits.Normed)
+python3 -B interval/test_reports.py
 python3 -B interval/check_small.py
 python3 -B interval/replay_bridge.py --dossier ../dossier --mathlib ../mathlib4
-(cd interval && tectonic IntervalBridge.tex && tectonic Forward.tex && tectonic Affine.tex)
+(cd interval && tectonic IntervalBridge.tex && tectonic Forward.tex && tectonic Affine.tex && tectonic ScalarWitness.tex)
 ~~~
 
-The [replay](replay_bridge.py) checks LF-normalized SHA-256 digests of the 25 inputs, rebuilds them and all three applications from source in a temporary directory, and checks the 17 dependency reports. Only propositional extensionality, classical choice and quotient soundness are allowed. The existing core workflow has a separate scope. A clean build of the application requires the command above.
+The [replay](replay_bridge.py) checks LF-normalized SHA-256 digests of the 25 inputs, rebuilds them and all four companions from source in a temporary directory, and checks the 21 dependency reports. The parser requires the exact sequence of declarations and rejects repeated, missing, unrecognized and out-of-policy reports. Only propositional extensionality, classical choice and quotient soundness are allowed. The existing core workflow has a separate scope. A clean build of the application requires the command above.

@@ -38,7 +38,9 @@ jobs:
       - name: Get the pinned Mathlib dependencies
         working-directory: .deps/mathlib4
         run: lake exe cache get Mathlib.Combinatorics.Additive.AP.Three.Behrend Mathlib.Analysis.SpecificLimits.Normed
+      - name: Reject malformed or incomplete dependency reports
+        run: python3 -B interval/test_reports.py
       - name: Enumerate small intervals
         run: python3 -B interval/check_small.py
-      - name: Rebuild all 28 modules and check the 17 axiom reports
+      - name: Rebuild all 29 modules and check the 21 axiom reports
         run: python3 -B interval/replay_bridge.py --mathlib .deps/mathlib4 --dossier .deps/dossier

@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## [1.4.0] - 2026-12-20
+
+- Prove the exact scalar intercept at fixed slope and disprove sufficiency at slope zero. Include the Lean source, companion paper and reproducible replay.
+- Verify 29 rebuilt modules and 21 declarations. Reject duplicate, missing and malformed dependency reports.
 
 - Correct the release template, historical archive references, theorem descriptions and distinction between root and auxiliary targets.
 - Replace the introductory paper and distinguish finite identities from limiting arguments and arithmetic from optimization feasibility.

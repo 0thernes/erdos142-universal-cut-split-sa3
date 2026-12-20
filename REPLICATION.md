@@ -38,11 +38,11 @@ The second script enumerates small progression-free sets and checks the zero-dro
 
 ## Interval proofs and papers
 
-Follow the [pinned Mathlib and Dossier rebuild](interval/README.md#rebuild) for 25 inputs, three application modules and 17 additional dependency reports. The core build alone does not check them. To typeset the four manuscripts with Tectonic without overwriting tracked PDFs, run the following in a shell from the root.
+Follow the [pinned Mathlib and Dossier rebuild](interval/README.md#rebuild) for 25 inputs, four companion modules and 21 additional dependency reports. The core build alone does not check them. To typeset the five manuscripts with Tectonic without overwriting tracked PDFs, run the following in a shell from the root.
 
 ~~~sh
 mkdir -p paper/build
-for tex in paper/main.tex interval/IntervalBridge.tex interval/Forward.tex interval/Affine.tex
+for tex in paper/main.tex interval/IntervalBridge.tex interval/Forward.tex interval/Affine.tex interval/ScalarWitness.tex
 do
   tectonic --outdir paper/build "$tex" || exit 1
 done
